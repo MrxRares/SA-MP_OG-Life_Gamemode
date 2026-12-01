@@ -1,0 +1,335 @@
+
+----------
+Loaded log file: "server_log.txt".
+----------
+
+SA-MP Dedicated Server
+----------------------
+v0.3.7-R2, (C)2005-2015 SA-MP Team
+
+[15:25:12] password = ""  (string)
+[15:25:12] 
+[15:25:12] Server Plugins
+[15:25:12] --------------
+[15:25:12]  Loading plugin: mysql
+[15:25:12]  >> plugin.mysql: R41-4 successfully loaded.
+[15:25:12]   Loaded.
+[15:25:12]  Loading plugin: sscanf
+[15:25:12] 
+[15:25:12]  ===============================
+[15:25:12] 
+[15:25:12]       sscanf plugin loaded.     
+[15:25:12] 
+[15:25:12]          Version: 2.13.8
+[15:25:12] 
+[15:25:12]    (c) 2022 Alex "Y_Less" Cole  
+[15:25:12] 
+[15:25:12]  ===============================
+[15:25:12] 
+[15:25:12]   Loaded.
+[15:25:12]  Loading plugin: crashdetect
+[15:25:12]   CrashDetect plugin 4.21
+[15:25:12]   Loaded.
+[15:25:12]  Loading plugin: streamer
+[15:25:12] 
+
+*** Streamer Plugin v2.9.6 by Incognito loaded ***
+
+[15:25:12]   Loaded.
+[15:25:12]  Loading plugin: pawncmd
+[15:25:12] [Pawn.CMD] plugin v3.3.6 loading...
+[15:25:12] [Pawn.CMD] 
+
+    | Pawn.CMD 3.3.6 | 2016 - 2021
+    |--------------------------------
+    | Author and maintainer: katursis
+
+
+    | Compiled: Sep 26 2021 at 11:55:10
+    |--------------------------------------------------------------
+    | Repository: https://github.com/katursis/Pawn.CMD
+
+[15:25:12]   Loaded.
+[15:25:12]  Loaded 5 plugins.
+
+[15:25:12] 
+[15:25:12] Filterscripts
+[15:25:12] ---------------
+[15:25:12]   Loading filterscript 'CheckAndroid.amx'...
+[15:25:12]   Loaded 1 filterscripts.
+
+[15:25:12] *** Streamer Plugin: The plugin version (0x295) is older than the include file version (0x296) for this script. The plugin might need to be updated to the latest version.
+[15:25:12]  
+[15:25:12]  
+[15:25:12]          ==============================================================
+[15:25:12]          |                                                            |
+[15:25:12]          |                                                            |
+[15:25:12]          |    YYYYYYY       YYYYYYY    SSSSSSSSSSSSSSS  IIIIIIIIII    |
+[15:25:12]          |    Y:::::Y       Y:::::Y  SS:::::::::::::::S I::::::::I    |
+[15:25:12]          |    Y:::::Y       Y:::::Y S:::::SSSSSS::::::S I::::::::I    |
+[15:25:12]          |    Y::::::Y     Y::::::Y S:::::S     SSSSSSS II::::::II    |
+[15:25:12]          |    YYY:::::Y   Y:::::YYY S:::::S               I::::I      |
+[15:25:12]          |       Y:::::Y Y:::::Y    S:::::S               I::::I      |
+[15:25:12]          |        Y:::::Y:::::Y      S::::SSSS            I::::I      |
+[15:25:12]          |         Y:::::::::Y        SS::::::SSSSS       I::::I      |
+[15:25:12]          |          Y:::::::Y           SSS::::::::SS     I::::I      |
+[15:25:12]          |           Y:::::Y               SSSSSS::::S    I::::I      |
+[15:25:12]          |           Y:::::Y                    S:::::S   I::::I      |
+[15:25:12]          |           Y:::::Y                    S:::::S   I::::I      |
+[15:25:12]          |           Y:::::Y        SSSSSSS     S:::::S II::::::II    |
+[15:25:12]          |        YYYY:::::YYYY     S::::::SSSSSS:::::S I::::::::I    |
+[15:25:12]          |        Y:::::::::::Y     S:::::::::::::::SS  I::::::::I    |
+[15:25:12]          |        YYYYYYYYYYYYY      SSSSSSSSSSSSSSS    IIIIIIIIII    |
+[15:25:12]          |                                                            |
+[15:25:12]          |                                                            |
+[15:25:12]          |                      (c) 2021 MPL v1.1                     |
+[15:25:12]          |            Alex "Y_Less" Cole and contributors.            |
+[15:25:12]          |                                                            |
+[15:25:12]          |                                                            |
+[15:25:12]          ==============================================================
+[15:25:12]  
+[15:25:12]  
+[15:25:12]  ========================================== 
+[15:25:12]  |                                        | 
+[15:25:12]  |   Generating code, this may take a     | 
+[15:25:12]  |  little bit of time.  Note that this   | 
+[15:25:12]  |  code generation works best with the   | 
+[15:25:12]  |     JIT plugin, which you are not      | 
+[15:25:12]  |     currently using.  Get it here:     | 
+[15:25:12]  |                                        | 
+[15:25:12]  |       https://git.io/jit-plugin        | 
+[15:25:12]  |                                        | 
+[15:25:12]  |             Please wait...             | 
+[15:25:13]  |                                        | 
+[15:25:13]  |                 Done!                  | 
+[15:25:13]  |                                        | 
+[15:25:13]  ========================================== 
+[15:25:13]  |                                        | 
+[15:25:13]  | Server:      0.3DL - Windows           | 
+[15:25:13]  | Compiler:    3.10.10 - Windows         | 
+[15:25:13]  | Codepage:    <none>                    | 
+[15:25:13]  | YSI:         5.06.1932                 | 
+[15:25:13]  | Started:     1796131512                | 
+[15:25:13]  | JIT:         <none>                    | 
+[15:25:13]  | Crashdetect: <found>                   | 
+[15:25:13]  |                                        | 
+[15:25:13]  ========================================== 
+[15:25:13]  
+[15:25:13]   Filterscript '../scriptfiles/callbackfix.amx' loaded.
+[15:25:13]  
+[15:25:13] Setting server password to: "acuporneste"
+[15:25:13] Number of vehicle models: 0
+[15:25:13] 8 Factiuni Incarcate.
+[15:25:13] 66 Case Incarcate.
+[15:25:13] 18 Teritorii Incarcate.
+[15:25:13] 0 Clanuri Incarcate.
+[15:25:13] 10 Zone de Clanuri Incarcate.
+[15:25:13] 51 Afaceri Incarcate.
+[15:25:13] 73 Modele de Vehicule Incarcate.
+[15:25:13] 0 Conturi Incarcate.
+[15:25:13] 16 Joburi Incarcate.
+[15:25:13] Jobul zilei este: Pescar.
+[15:25:13] 10 Panouri Incarcate.
+[15:25:13] 0 Sedii de Clanuri Incarcate.
+[15:25:13] Quest-ul zilei este 'SF Countryside Tour'.
+[15:25:13] Gift Hunt Objects: 100
+[15:25:13] Serverul a pornit in 0 secunde.
+[15:25:13] Server password has been removed.
+[15:26:06] [connection] 127.0.0.1:58392 requests connection cookie.
+[15:26:07] [connection] 127.0.0.1:58392 requests connection cookie.
+[15:26:09] [connection] incoming connection: 127.0.0.1:58392 id: 0
+[15:26:09] [join] MrxRares has joined the server (0:127.0.0.1)
+[15:26:20] MrxRares[0] s-a logat.
+[15:26:35] MrxRares[0] a folosit comanda /setadmin 
+[15:26:40] MrxRares[0] a folosit comanda /set 
+[15:26:51] MrxRares[0] a folosit comanda /fly 
+[15:26:57] MrxRares[0] a folosit comanda /set 0 admin 6
+[15:26:58] MrxRares[0] a folosit comanda /fly 
+[15:27:50] MrxRares[0] a folosit comanda /setfreq 1234
+[15:28:12] MrxRares[0] a folosit comanda /agl mr all
+[15:28:15] MrxRares[0] a folosit comanda /agl 
+[15:28:18] MrxRares[0] a folosit comanda /givelicense 
+[15:28:19] MrxRares[0] a folosit comanda /givelicenses 
+[15:28:21] MrxRares[0] a folosit comanda /givelic 
+[15:28:23] MrxRares[0] a folosit comanda /exam 
+[15:29:07] MrxRares[0] a folosit comanda /hud 
+[15:29:42] MrxRares[0] a folosit comanda /fly 
+[15:30:11] MrxRares[0] a folosit comanda /v 
+[15:30:14] MrxRares[0] a folosit comanda /v 
+[15:31:08] MrxRares[0] a folosit comanda /settings 
+[15:31:29] MrxRares[0] a folosit comanda /freeze 
+[15:31:31] MrxRares[0] a folosit comanda /freeze 0 1
+[15:31:35] MrxRares[0] a folosit comanda /freeze 0 0
+[15:31:39] MrxRares[0] a folosit comanda /freeze 0 1
+[15:31:42] MrxRares[0] a folosit comanda /freeze 0 0
+[15:31:46] A inceput deconectarea pentru MrxRares[0].
+[15:31:46] MrxRares[0] s-a deconectat.
+[15:31:46] [part] MrxRares has left the server (0:1)
+Console input: gmx
+[20:29:28]  
+[20:29:28]  
+[20:29:28]          ==============================================================
+[20:29:28]          |                                                            |
+[20:29:28]          |                                                            |
+[20:29:28]          |    YYYYYYY       YYYYYYY    SSSSSSSSSSSSSSS  IIIIIIIIII    |
+[20:29:28]          |    Y:::::Y       Y:::::Y  SS:::::::::::::::S I::::::::I    |
+[20:29:28]          |    Y:::::Y       Y:::::Y S:::::SSSSSS::::::S I::::::::I    |
+[20:29:28]          |    Y::::::Y     Y::::::Y S:::::S     SSSSSSS II::::::II    |
+[20:29:28]          |    YYY:::::Y   Y:::::YYY S:::::S               I::::I      |
+[20:29:28]          |       Y:::::Y Y:::::Y    S:::::S               I::::I      |
+[20:29:28]          |        Y:::::Y:::::Y      S::::SSSS            I::::I      |
+[20:29:28]          |         Y:::::::::Y        SS::::::SSSSS       I::::I      |
+[20:29:28]          |          Y:::::::Y           SSS::::::::SS     I::::I      |
+[20:29:28]          |           Y:::::Y               SSSSSS::::S    I::::I      |
+[20:29:28]          |           Y:::::Y                    S:::::S   I::::I      |
+[20:29:28]          |           Y:::::Y                    S:::::S   I::::I      |
+[20:29:28]          |           Y:::::Y        SSSSSSS     S:::::S II::::::II    |
+[20:29:28]          |        YYYY:::::YYYY     S::::::SSSSSS:::::S I::::::::I    |
+[20:29:28]          |        Y:::::::::::Y     S:::::::::::::::SS  I::::::::I    |
+[20:29:28]          |        YYYYYYYYYYYYY      SSSSSSSSSSSSSSS    IIIIIIIIII    |
+[20:29:28]          |                                                            |
+[20:29:28]          |                                                            |
+[20:29:28]          |                      (c) 2021 MPL v1.1                     |
+[20:29:28]          |            Alex "Y_Less" Cole and contributors.            |
+[20:29:28]          |                                                            |
+[20:29:28]          |                                                            |
+[20:29:28]          ==============================================================
+[20:29:28]  
+[20:29:28]  
+[20:29:28]  ========================================== 
+[20:29:28]  |                                        | 
+[20:29:28]  |   Generating code, this may take a     | 
+[20:29:28]  |  little bit of time.  Note that this   | 
+[20:29:28]  |  code generation works best with the   | 
+[20:29:28]  |     JIT plugin, which you are not      | 
+[20:29:28]  |     currently using.  Get it here:     | 
+[20:29:28]  |                                        | 
+[20:29:28]  |       https://git.io/jit-plugin        | 
+[20:29:28]  |                                        | 
+[20:29:28]  |             Please wait...             | 
+[20:29:28]  |                                        | 
+[20:29:28]  |                 Done!                  | 
+[20:29:28]  |                                        | 
+[20:29:28]  ========================================== 
+[20:29:28]  |                                        | 
+[20:29:28]  | Server:      0.3DL - Windows           | 
+[20:29:28]  | Compiler:    3.10.10 - Windows         | 
+[20:29:28]  | Codepage:    <none>                    | 
+[20:29:28]  | YSI:         5.06.1932                 | 
+[20:29:28]  | Started:     1796149768                | 
+[20:29:28]  | JIT:         <none>                    | 
+[20:29:28]  | Crashdetect: <found>                   | 
+[20:29:28]  |                                        | 
+[20:29:28]  ========================================== 
+[20:29:28]  
+[20:29:28]  
+[20:29:28] Setting server password to: "acuporneste"
+[20:29:28] Number of vehicle models: 0
+[20:29:28] 8 Factiuni Incarcate.
+[20:29:28] 66 Case Incarcate.
+[20:29:28] 18 Teritorii Incarcate.
+[20:29:28] 0 Clanuri Incarcate.
+[20:29:28] 10 Zone de Clanuri Incarcate.
+[20:29:28] 51 Afaceri Incarcate.
+[20:29:28] 73 Modele de Vehicule Incarcate.
+[20:29:28] 1 Conturi Incarcate.
+[20:29:28] 16 Joburi Incarcate.
+[20:29:28] Jobul zilei este: Livrator de Pizza.
+[20:29:28] 10 Panouri Incarcate.
+[20:29:28] 0 Sedii de Clanuri Incarcate.
+[20:29:28] Quest-ul zilei este 'SF Countryside Tour'.
+[20:29:28] Gift Hunt Objects: 100
+[20:29:28] Serverul a pornit in 0 secunde.
+[20:29:28] Server password has been removed.
+[20:30:23] [connection] 127.0.0.1:63780 requests connection cookie.
+[20:30:24] [connection] 127.0.0.1:63780 requests connection cookie.
+[20:30:25] [connection] incoming connection: 127.0.0.1:63780 id: 0
+[20:30:25] [join] MrxRares has joined the server (0:127.0.0.1)
+[20:30:38] MrxRares[0] s-a logat.
+[20:31:29] A inceput deconectarea pentru MrxRares[0].
+[20:31:29] MrxRares[0] s-a deconectat.
+[20:31:29] [part] MrxRares has left the server (0:1)
+Console input: gmx
+[20:33:53]  
+[20:33:53]  
+[20:33:53]          ==============================================================
+[20:33:53]          |                                                            |
+[20:33:53]          |                                                            |
+[20:33:53]          |    YYYYYYY       YYYYYYY    SSSSSSSSSSSSSSS  IIIIIIIIII    |
+[20:33:53]          |    Y:::::Y       Y:::::Y  SS:::::::::::::::S I::::::::I    |
+[20:33:53]          |    Y:::::Y       Y:::::Y S:::::SSSSSS::::::S I::::::::I    |
+[20:33:53]          |    Y::::::Y     Y::::::Y S:::::S     SSSSSSS II::::::II    |
+[20:33:53]          |    YYY:::::Y   Y:::::YYY S:::::S               I::::I      |
+[20:33:53]          |       Y:::::Y Y:::::Y    S:::::S               I::::I      |
+[20:33:53]          |        Y:::::Y:::::Y      S::::SSSS            I::::I      |
+[20:33:53]          |         Y:::::::::Y        SS::::::SSSSS       I::::I      |
+[20:33:53]          |          Y:::::::Y           SSS::::::::SS     I::::I      |
+[20:33:53]          |           Y:::::Y               SSSSSS::::S    I::::I      |
+[20:33:53]          |           Y:::::Y                    S:::::S   I::::I      |
+[20:33:53]          |           Y:::::Y                    S:::::S   I::::I      |
+[20:33:53]          |           Y:::::Y        SSSSSSS     S:::::S II::::::II    |
+[20:33:53]          |        YYYY:::::YYYY     S::::::SSSSSS:::::S I::::::::I    |
+[20:33:53]          |        Y:::::::::::Y     S:::::::::::::::SS  I::::::::I    |
+[20:33:53]          |        YYYYYYYYYYYYY      SSSSSSSSSSSSSSS    IIIIIIIIII    |
+[20:33:53]          |                                                            |
+[20:33:53]          |                                                            |
+[20:33:54]          |                      (c) 2021 MPL v1.1                     |
+[20:33:54]          |            Alex "Y_Less" Cole and contributors.            |
+[20:33:54]          |                                                            |
+[20:33:54]          |                                                            |
+[20:33:54]          ==============================================================
+[20:33:54]  
+[20:33:54]  
+[20:33:54]  ========================================== 
+[20:33:54]  |                                        | 
+[20:33:54]  |   Generating code, this may take a     | 
+[20:33:54]  |  little bit of time.  Note that this   | 
+[20:33:54]  |  code generation works best with the   | 
+[20:33:54]  |     JIT plugin, which you are not      | 
+[20:33:54]  |     currently using.  Get it here:     | 
+[20:33:54]  |                                        | 
+[20:33:54]  |       https://git.io/jit-plugin        | 
+[20:33:54]  |                                        | 
+[20:33:54]  |             Please wait...             | 
+[20:33:54]  |                                        | 
+[20:33:54]  |                 Done!                  | 
+[20:33:54]  |                                        | 
+[20:33:54]  ========================================== 
+[20:33:54]  |                                        | 
+[20:33:54]  | Server:      0.3DL - Windows           | 
+[20:33:54]  | Compiler:    3.10.10 - Windows         | 
+[20:33:54]  | Codepage:    <none>                    | 
+[20:33:54]  | YSI:         5.06.1932                 | 
+[20:33:54]  | Started:     1796150033                | 
+[20:33:54]  | JIT:         <none>                    | 
+[20:33:54]  | Crashdetect: <found>                   | 
+[20:33:54]  |                                        | 
+[20:33:54]  ========================================== 
+[20:33:54]  
+[20:33:54]  
+[20:33:54] Setting server password to: "acuporneste"
+[20:33:54] Number of vehicle models: 0
+[20:33:54] 8 Factiuni Incarcate.
+[20:33:54] 66 Case Incarcate.
+[20:33:54] 18 Teritorii Incarcate.
+[20:33:54] 0 Clanuri Incarcate.
+[20:33:54] 10 Zone de Clanuri Incarcate.
+[20:33:54] 51 Afaceri Incarcate.
+[20:33:54] 73 Modele de Vehicule Incarcate.
+[20:33:54] 1 Conturi Incarcate.
+[20:33:54] 16 Joburi Incarcate.
+[20:33:54] Jobul zilei este: Miner.
+[20:33:54] 10 Panouri Incarcate.
+[20:33:54] 0 Sedii de Clanuri Incarcate.
+[20:33:54] Quest-ul zilei este 'SF Countryside Tour'.
+[20:33:54] Gift Hunt Objects: 100
+[20:33:54] Serverul a pornit in 0 secunde.
+[20:33:54] Server password has been removed.
+[20:35:37] [connection] 127.0.0.1:52758 requests connection cookie.
+[20:35:38] [connection] 127.0.0.1:52758 requests connection cookie.
+[20:35:39] [connection] incoming connection: 127.0.0.1:52758 id: 0
+[20:35:39] [join] MrxRares has joined the server (0:127.0.0.1)
+[20:35:42] MrxRares[0] s-a logat.
+[20:36:19] A inceput deconectarea pentru MrxRares[0].
+[20:36:19] MrxRares[0] s-a deconectat.
+[20:36:19] [part] MrxRares has left the server (0:1)

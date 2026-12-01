@@ -1170,7 +1170,7 @@ new
 new
 	Accese[5][25] =
 	{
-		"qAlexGT3",
+		"MrxRares",
 		"MaxTuber",
 		"Sorrell",
 		"alin.bc",
@@ -2469,6 +2469,14 @@ FormatMiliarde(miliarde, bani){
 	}
 	return string;
 }
+
+CMD:infoslots(playerid)
+{
+	if(!Scripter(playerid)) return false;
+	SendMsg(playerid, COLOR_SERVER, "Info Sloturi >> {ffffff}$%s castigati, $%s pierduti.", FormatMiliarde(MCastigatiSlots, CastigatiSlots), FormatMiliarde(MPierdutiSlots, PierdutiSlots));
+	return true;
+}
+
 stock GetWeekDay(day=0, month=0, year=0){
 	if(!day) getdate(year, month, day);
 	new weekday_str[10], j, e;
@@ -2595,44 +2603,33 @@ function LoadVehiclesType()
 	return true;
 }
 
-function bool: IsABike(vehicleid)
+function bool:IsABike(vehicleid)
 {
-	if(vehicleid == INVALID_VEHICLE_ID || !IsValidVehicle(vehicleid))
-	{
+	if (vehicleid == INVALID_VEHICLE_ID || !IsValidVehicle(vehicleid))
 		return false;
-	}
-	if(VehicleType[GetVehicleModel(vehicleid) - 400] == 1)
-	{
-		return true;
-	}
-	return false;
+
+	new model = GetVehicleModel(vehicleid);
+	return (400 <= model <= 611) && (VehicleType[model - 400] == 1);
 }
 
-function bool: IsAPlane(vehicleid)
+function bool:IsAPlane(vehicleid)
 {
-	if(vehicleid == INVALID_VEHICLE_ID || !IsValidVehicle(vehicleid))
-	{
+	if (vehicleid == INVALID_VEHICLE_ID || !IsValidVehicle(vehicleid))
 		return false;
-	}
-	if(VehicleType[GetVehicleModel(vehicleid) - 400] == 2)
-	{
-		return true;
-	}
-	return false;
+
+	new model = GetVehicleModel(vehicleid);
+	return (400 <= model <= 611) && (VehicleType[model - 400] == 2);
 }
 
-function bool: IsABoat(vehicleid)
+function bool:IsABoat(vehicleid)
 {
-	if(vehicleid == INVALID_VEHICLE_ID || !IsValidVehicle(vehicleid))
-	{
+	if (vehicleid == INVALID_VEHICLE_ID || !IsValidVehicle(vehicleid))
 		return false;
-	}
-	if(VehicleType[GetVehicleModel(vehicleid) - 400] == 3)
-	{
-		return true;
-	}
-	return false;
+
+	new model = GetVehicleModel(vehicleid);
+	return (400 <= model <= 611) && (VehicleType[model - 400] == 3);
 }
+
 function IsACopVeh(carid){
 	if(Iter_Contains(fVehicles[1], carid)) return true;
 	return false;
@@ -10376,46 +10373,72 @@ public OnPlayerRequestClass(playerid, classid){
 	if(Logat[playerid]) defer Spawn(playerid, PlayerInfo[playerid][pSession]);
 	return true;
 }
-function SetPlayerCriminal(playerid,declare, const reason[]){
-	new points = WantedPoints[playerid], ini, string[124], yesno, y,m,d,h,mi, turner[25]; ini = PlayerInfo[playerid][pWantedLevel];
-	if(declare == -1){
-		format(turner, sizeof turner, "Unknown"); format(PlayerInfo[playerid][pVictim], 25, turner); pUpdateStr(playerid, "Victim", PlayerInfo[playerid][pVictim]);
-	} else {
-		if(IsPlayerConnected(declare)){
-			format(PlayerInfo[playerid][pVictim], 25, GetName(playerid)); pUpdateStr(playerid, "Victim", PlayerInfo[playerid][pVictim]);
-		}
-	} getdate(y,m,d); gettime(h,mi);
-	if(strcmp(PlayerInfo[playerid][pCrime1], "Fara Crima", true) == 0){
-		format(string, sizeof string, "%s", reason); format(PlayerInfo[playerid][pCrime1], 25, string, 0); pUpdateStr(playerid, "Crime1", PlayerInfo[playerid][pCrime1]);
-	} else if(strcmp(PlayerInfo[playerid][pCrime2], "Fara Crima", true) == 0){
-		format(string, sizeof string, "%s", reason); format(PlayerInfo[playerid][pCrime2], 25, string, 0); pUpdateStr(playerid, "Crime2", PlayerInfo[playerid][pCrime2]);
-	} else if(strcmp(PlayerInfo[playerid][pCrime3], "Fara Crima", true) == 0){
-		format(string, sizeof string, "%s", reason); format(PlayerInfo[playerid][pCrime3], 25, string, 0); pUpdateStr(playerid, "Crime3", PlayerInfo[playerid][pCrime3]);
-	} else if(strcmp(PlayerInfo[playerid][pCrime1], "Fara Crima", true) == 0 && strcmp(PlayerInfo[playerid][pCrime2], "Fara Crima", true) == 0 && strcmp(PlayerInfo[playerid][pCrime3], "Fara Crima", true) == 0){ }
-	else {
-		format(string, sizeof string, "%s", reason); format(PlayerInfo[playerid][pCrime1], 25, string, 0); pUpdateStr(playerid, "Crime1", PlayerInfo[playerid][pCrime1]);
-		format(string, sizeof string, "Fara Crima"); format(PlayerInfo[playerid][pCrime2], 25, string, 0); format(PlayerInfo[playerid][pCrime3], 25, string, 0);	
-		pUpdateStr(playerid, "Crime2", PlayerInfo[playerid][pCrime2]); pUpdateStr(playerid, "Crime3", PlayerInfo[playerid][pCrime3]);			
-	} if(points > 0){
-		if(points >= 1 && points <= 3 && PlayerInfo[playerid][pWantedLevel] != 1) PlayerInfo[playerid][pWantedLevel] = 1, yesno = 1;
-		else if(points >= 4 && points <= 5 && PlayerInfo[playerid][pWantedLevel] != 2) PlayerInfo[playerid][pWantedLevel] = 2, yesno = 1;
-		else if(points >= 6 && points <= 7 && PlayerInfo[playerid][pWantedLevel] != 3) PlayerInfo[playerid][pWantedLevel] = 3, yesno = 1;
-		else if(points >= 8 && points <= 9 && PlayerInfo[playerid][pWantedLevel] != 4) PlayerInfo[playerid][pWantedLevel] = 4, yesno = 1;
-		else if(points >= 10 && points <= 11 && PlayerInfo[playerid][pWantedLevel] != 5) PlayerInfo[playerid][pWantedLevel] = 5, yesno = 1;
-		else if(points >= 12 && points <= 13 && PlayerInfo[playerid][pWantedLevel] != 6) PlayerInfo[playerid][pWantedLevel] = 6, yesno = 1;
-		pUpdateInt(playerid, "WantedLevel", PlayerInfo[playerid][pWantedLevel]);
-		wantedlost[playerid] = 15;
-		SetPlayerWantedLevel(playerid, PlayerInfo[playerid][pWantedLevel]);
-		va_PlayerTextDrawSetString(playerid, WantedText, "WANTED SCADE IN: ~r~%d MINUTE", wantedlost[playerid]);
-		PlayerTextDrawShow(playerid, WantedText);
-		if(yesno){
-			ini = PlayerInfo[playerid][pWantedLevel] - ini;
-			SendFamilyMessage(1, 0x2641FEAA, "Dispecerat >> {ffffff}%s [%d] a comis o crima: %s. Raportat de: %s. W: +%d.", GetName(playerid),playerid, reason, turner, ini);
-			SendMsg(playerid, COLOR_RED, "Server >> {ffffff}Ai comis o crima: %s, raportat de: %s. W: +%d.", reason, turner, ini);
-		}
+
+function SetPlayerCriminal(playerid, declare, const reason[])
+{
+	new points = WantedPoints[playerid];
+	new oldWanted = PlayerInfo[playerid][pWantedLevel];
+	new playerName[MAX_PLAYER_NAME], reporter[MAX_PLAYER_NAME] = "Unknown";
+	GetPlayerName(playerid, playerName, sizeof playerName);
+
+	if (declare == -1) {
+		strcopy(PlayerInfo[playerid][pVictim], "Unknown", 25);
+		pUpdateStr(playerid, "Victim", PlayerInfo[playerid][pVictim]);
 	}
+	else if (IsPlayerConnected(declare)) {
+		GetPlayerName(declare, reporter, sizeof reporter);
+		strcopy(PlayerInfo[playerid][pVictim], playerName, 25);
+		pUpdateStr(playerid, "Victim", PlayerInfo[playerid][pVictim]);
+	}
+
+	if (YHash(PlayerInfo[playerid][pCrime1], false) == _H<Fara Crima>) {
+		strcopy(PlayerInfo[playerid][pCrime1], reason, 25);
+		pUpdateStr(playerid, "Crime1", PlayerInfo[playerid][pCrime1]);
+	}
+	else if (YHash(PlayerInfo[playerid][pCrime2], false) == _H<Fara Crima>) {
+		strcopy(PlayerInfo[playerid][pCrime2], reason, 25);
+		pUpdateStr(playerid, "Crime2", PlayerInfo[playerid][pCrime2]);
+	}
+	else if (YHash(PlayerInfo[playerid][pCrime3], false) == _H<Fara Crima>) {
+		strcopy(PlayerInfo[playerid][pCrime3], reason, 25);
+		pUpdateStr(playerid, "Crime3", PlayerInfo[playerid][pCrime3]);
+	}
+	else {
+		strcopy(PlayerInfo[playerid][pCrime1], reason, 25);
+		strcopy(PlayerInfo[playerid][pCrime2], "Fara Crima", 25);
+		strcopy(PlayerInfo[playerid][pCrime3], "Fara Crima", 25);
+		pUpdateStr(playerid, "Crime1", PlayerInfo[playerid][pCrime1]);
+		pUpdateStr(playerid, "Crime2", PlayerInfo[playerid][pCrime2]);
+		pUpdateStr(playerid, "Crime3", PlayerInfo[playerid][pCrime3]);
+	}
+
+	if (points > 0) {
+		new newWanted = oldWanted;
+		if (1 <= points <= 3) newWanted = 1;
+		else if (4 <= points <= 5) newWanted = 2;
+		else if (6 <= points <= 7) newWanted = 3;
+		else if (8 <= points <= 9) newWanted = 4;
+		else if (10 <= points <= 11) newWanted = 5;
+		else if (points >= 12) newWanted = 6;
+
+		if (newWanted != oldWanted) {
+			new diff = newWanted - oldWanted;
+			PlayerInfo[playerid][pWantedLevel] = newWanted;
+			pUpdateInt(playerid, "WantedLevel", newWanted);
+
+			SendFamilyMessage(1, 0x2641FEAA, "Dispecerat >> {ffffff}%s [%d] a comis o crima: %s. Raportat de: %s. W: +%d.", playerName, playerid, reason, reporter, diff);
+			SendMsg(playerid, COLOR_RED, "Server >> {ffffff}Ai comis o crima: %s, raportat de: %s. W: +%d.", reason, reporter, diff);
+		}
+
+		wantedlost[playerid] = 15;
+		SetPlayerWantedLevel(playerid, newWanted);
+		va_PlayerTextDrawSetString(playerid, WantedText, "WANTED SCADE IN: ~r~%d MINUTE", 15);
+		PlayerTextDrawShow(playerid, WantedText);
+	}
+
 	return true;
 }
+
 task TenSecondsTimer[10000]()
 {
 	foreach(new i : Player)
@@ -17365,6 +17388,7 @@ function Lock(playerid)
 
 	return true;
 }
+
 function FinishTutorial(playerid)
 {
 	PlayerInfo[playerid][pTutorial] = false;
@@ -18955,131 +18979,203 @@ function IsPlayerInTurf(playerid, turfid)
 
 	return false;
 }
-function PayDay(playerid){
-	if(!IsPlayerConnected(playerid) || !Logat[playerid]) return true;
-	if(PlayerInfo[playerid][pVehLic]) PlayerInfo[playerid][pVehLic] --, pUpdateInt(playerid,"CarLic", PlayerInfo[playerid][pVehLic]);
-	if(PlayerInfo[playerid][pVehLicSuspend]) PlayerInfo[playerid][pVehLicSuspend] --, pUpdateInt(playerid, "CarLicSuspend", PlayerInfo[playerid][pVehLicSuspend]);
-	if(PlayerInfo[playerid][pFlyLic]) PlayerInfo[playerid][pFlyLic] --, pUpdateInt(playerid,"FlyLic", PlayerInfo[playerid][pFlyLic]);
-	if(PlayerInfo[playerid][pBoatLic]) PlayerInfo[playerid][pBoatLic] --, pUpdateInt(playerid,"BoatLic", PlayerInfo[playerid][pBoatLic]);
-	if(PlayerInfo[playerid][pGunLic]) PlayerInfo[playerid][pGunLic] --, pUpdateInt(playerid,"GunLic", PlayerInfo[playerid][pGunLic]);
-	if(PlayerInfo[playerid][pFpunish]) PlayerInfo[playerid][pFpunish] --;
-	if(PlayerInfo[playerid][pFpunish] && HaveVIP(playerid)) PlayerInfo[playerid][pFpunish] --;
-	pUpdateInt(playerid,"FPunish", PlayerInfo[playerid][pFpunish]);
-	if(PlayerInfo[playerid][pRented] != -1)
+
+function PayDay(playerid)
+{
+	if (!IsPlayerConnected(playerid) || !Logat[playerid])
+		return true;
+
+	new bool:hasVIP = HaveVIP(playerid);
+	new bool:hasPremium = HavePremium(playerid);
+	new bool:hasSupreme = HaveSupreme(playerid);
+
+	if (PlayerInfo[playerid][pVehLic])
+		pUpdateInt(playerid, "CarLic", --PlayerInfo[playerid][pVehLic]);
+
+	if (PlayerInfo[playerid][pVehLicSuspend])
+		pUpdateInt(playerid, "CarLicSuspend", --PlayerInfo[playerid][pVehLicSuspend]);
+
+	if (PlayerInfo[playerid][pFlyLic])
+		pUpdateInt(playerid, "FlyLic", --PlayerInfo[playerid][pFlyLic]);
+
+	if (PlayerInfo[playerid][pBoatLic])
+		pUpdateInt(playerid, "BoatLic", --PlayerInfo[playerid][pBoatLic]);
+
+	if (PlayerInfo[playerid][pGunLic])
+		pUpdateInt(playerid, "GunLic", --PlayerInfo[playerid][pGunLic]);
+
+	if (PlayerInfo[playerid][pFpunish])
 	{
-		new
-			renthouse = PlayerInfo[playerid][pRented],
-			rent = HouseInfo[renthouse][hRent]
-		;
-		if(rent > GetPlayerBank(playerid))
+		PlayerInfo[playerid][pFpunish] -= hasVIP ? 2 : 1;
+		if (PlayerInfo[playerid][pFpunish] < 0)
+			PlayerInfo[playerid][pFpunish] = 0;
+
+		pUpdateInt(playerid, "FPunish", PlayerInfo[playerid][pFpunish]);
+	}
+
+	new renthouse = PlayerInfo[playerid][pRented];
+	if (renthouse != -1)
+	{
+		new rent = HouseInfo[renthouse][hRent];
+		if (rent > GetPlayerBank(playerid))
 		{
 			PlayerInfo[playerid][pRented] = -1;
-			pUpdateInt(playerid,"Rented", -1);
 			PlayerInfo[playerid][pSpawnChange] = 0;
-			pUpdateInt(playerid, "SpawnChange", PlayerInfo[playerid][pSpawnChange]);
+			pUpdateInt(playerid, "Rented", -1);
+			pUpdateInt(playerid, "SpawnChange", 0);
 		}
-		if(rent <= GetPlayerBank(playerid)){
+		else
+		{
 			GivePlayerBank(playerid, -rent);
-			HouseInfo[renthouse][hTakings] += rent; 
+			HouseInfo[renthouse][hTakings] += rent;
 			Query_Mysql("UPDATE `houses` SET `Takings`='%d' WHERE `ID`='%d'", HouseInfo[renthouse][hTakings], renthouse);
 		}
 	}
-	PlayerInfo[playerid][pConnectTime] += PlayerInfo[playerid][pPayDay] / 3600.0;
-	pUpdateFloat(playerid, "ConnectedTime", Float: PlayerInfo[playerid][pConnectTime]); 
-	PlayerInfo[playerid][pActivity] += (PlayerInfo[playerid][pPayDay] / 36);
-	pUpdateInt(playerid, "Activity", PlayerInfo[playerid][pActivity]);
-	ProgressToPerkMissions(playerid, 11, PlayerInfo[playerid][pPayDay] / 3600);
-	if(PlayerInfo[playerid][pEscapePoints] < 20) PlayerInfo[playerid][pEscapePoints] ++;
-	if(HaveVIP(playerid) && PlayerInfo[playerid][pEscapePoints] < 20) PlayerInfo[playerid][pEscapePoints] ++;
-	if(PlayerInfo[playerid][pRob] < 20) PlayerInfo[playerid][pRob] ++;
-	if(HaveVIP(playerid) && PlayerInfo[playerid][pRob] < 20) PlayerInfo[playerid][pRob] ++;
+
+	new payDaySec = PlayerInfo[playerid][pPayDay];
+	PlayerInfo[playerid][pConnectTime] += payDaySec / 3600.0;
+	PlayerInfo[playerid][pActivity] += payDaySec / 36;
 	PlayerInfo[playerid][pPayDay] = 0;
-	pUpdateInt(playerid,"PayDay", 0);
-	PlayerInfo[playerid][pRespect] ++; 
-	if(HavePremium(playerid)) PlayerInfo[playerid][pRespect] ++;
-	new are;
-	for(new i; i < PlayerInfo[playerid][pSkinSlots]; i++){
-		if(PlayerInfo[playerid][pSkins][i] == PlayerInfo[playerid][pModel]){
-			are = 1;
+
+	pUpdateFloat(playerid, "ConnectedTime", PlayerInfo[playerid][pConnectTime]);
+	pUpdateInt(playerid, "Activity", PlayerInfo[playerid][pActivity]);
+	pUpdateInt(playerid, "PayDay", 0);
+
+	ProgressToPerkMissions(playerid, 11, payDaySec / 3600);
+	ProgressToPerkMissions(playerid, 8, 1);
+
+	if (PlayerInfo[playerid][pConnectTime] >= 50.0 && !PlayerInfo[playerid][pAchievement][3])
+		FinishAchievement(playerid, 3);
+
+	new step = hasVIP ? 2 : 1;
+	if (PlayerInfo[playerid][pEscapePoints] < 20)
+	{
+		PlayerInfo[playerid][pEscapePoints] += step;
+		if (PlayerInfo[playerid][pEscapePoints] > 20)
+			PlayerInfo[playerid][pEscapePoints] = 20;
+	}
+
+	if (PlayerInfo[playerid][pRob] < 20)
+	{
+		PlayerInfo[playerid][pRob] += step;
+		if (PlayerInfo[playerid][pRob] > 20)
+			PlayerInfo[playerid][pRob] = 20;
+	}
+
+	PlayerInfo[playerid][pRespect] += hasPremium ? 2 : 1;
+
+	new model = PlayerInfo[playerid][pModel];
+	new rarity = SkinRarity(model);
+	if (rarity > 0)
+	{
+		for (new i = 0, slots = PlayerInfo[playerid][pSkinSlots]; i < slots; i++)
+		{
+			if (PlayerInfo[playerid][pSkins][i] == model)
+			{
+				new rpp = (rarity == 4) ? 3 : ((rarity == 3) ? 2 : 0);
+				if (rpp > 0)
+				{
+					PlayerInfo[playerid][pRespect] += rpp;
+					SendMsg(playerid, COLOR_SERVER, "PayDay >> {ffffff}Datorita Skin-ului pe care-l porti, ai primit %d RP in plus.", rpp);
+				}
+				break;
+			}
 		}
 	}
-	if(SkinRarity(PlayerInfo[playerid][pModel]) && are){
-		new rpp;
-		if(SkinRarity(PlayerInfo[playerid][pModel]) == 3) rpp = 2;
-		if(SkinRarity(PlayerInfo[playerid][pModel]) == 4) rpp = 3; 
-		PlayerInfo[playerid][pRespect] += rpp;
-		SendMsg(playerid, COLOR_SERVER, "PayDay >> {ffffff}Datorita Skin-ului pe care-l porti, ai primit %d RP in plus.", rpp);
+
+	if (PlayerInfo[playerid][pPet])
+	{
+		new petMoney = PlayerInfo[playerid][pPetlevel] * 100000;
+		SendMsg(playerid, COLOR_SERVER, "PayDay >> {ffffff}Deoarece pet-ul tau are nivel %d ai primit $%s si un rp.", PlayerInfo[playerid][pPetlevel], FormatNumber(petMoney));
+		GivePlayerCash(playerid, petMoney);
+		PlayerInfo[playerid][pRespect]++;
+		PlayerInfo[playerid][pPetPoints]++;
+		pUpdateInt(playerid, "PetPoints", PlayerInfo[playerid][pPetPoints]);
 	}
-	if(PlayerInfo[playerid][pJobBoost]) PlayerInfo[playerid][pJobBoost] --, pUpdateInt(playerid,"JobBoost", PlayerInfo[playerid][pJobBoost]);
-	if(HaveVIP(playerid)) GivePlayerBank(playerid, 150000), SendMsg(playerid, COLOR_SERVER, "PayDay >> {ffffff}Ai primit $150,000 in banca deoarece ai Cont VIP.");
-	SendMsg(playerid, COLOR_SERVER, "PayDay >> {ffffff}Ai primit 10 Spin, 200 GiftPoints si 5 OGPoints.");
+
+	if (PlayerInfo[playerid][pJobBoost])
+		pUpdateInt(playerid, "JobBoost", --PlayerInfo[playerid][pJobBoost]);
+
+	if (hasVIP)
+	{
+		GivePlayerBank(playerid, 150000);
+		SendMsg(playerid, COLOR_SERVER, "PayDay >> {ffffff}Ai primit $150,000 in banca deoarece ai Cont VIP.");
+	}
+
 	PlayerInfo[playerid][pOGPoints] += 5;
-	if(PlayerInfo[playerid][pPet]){ 
-		SendMsg(playerid, COLOR_SERVER, "PayDay >> {ffffff}Deoarece pet-ul tau are nivel %d ai primit $%s si un rp.", PlayerInfo[playerid][pPetlevel], FormatNumber(PlayerInfo[playerid][pPetlevel] * 100000));
-		GivePlayerCash(playerid, PlayerInfo[playerid][pPetlevel] * 100000);
-		PlayerInfo[playerid][pRespect] ++;
-		pUpdateInt(playerid, "Respect", PlayerInfo[playerid][pRespect]);
-		PlayerInfo[playerid][pPetPoints] ++; 
-		pUpdateInt(playerid,"PetPoints", PlayerInfo[playerid][pPetPoints]); 
-	}
-	PlayerInfo[playerid][pGiftPoints] += 200; 
-	PlayerInfo[playerid][pSpin] += 10; 
+	PlayerInfo[playerid][pGiftPoints] += 200;
+	PlayerInfo[playerid][pSpin] += 10;
+
+	SendMsg(playerid, COLOR_SERVER, "PayDay >> {ffffff}Ai primit 10 Spin, 200 GiftPoints si 5 OGPoints.");
 	pUpdateInt(playerid, "Spin", PlayerInfo[playerid][pSpin]);
-	if(PlayerInfo[playerid][pConnectTime] >= 50 && !PlayerInfo[playerid][pAchievement][3]) FinishAchievement(playerid, 3); 
-	if(!PlayerInfo[playerid][pZiuaColectat]){
-		switch(PlayerInfo[playerid][pZiua]){
+
+	if (!PlayerInfo[playerid][pZiuaColectat])
+	{
+		switch (PlayerInfo[playerid][pZiua])
+		{
 			case 1: GivePlayerCash(playerid, 1000000);
 			case 2: PlayerInfo[playerid][pRespect] += 3;
-			case 3: PlayerInfo[playerid][pPremiumPoints] += 3, pUpdateInt(playerid, "PremiumPoints", PlayerInfo[playerid][pPremiumPoints]);
+			case 3:
+			{
+				PlayerInfo[playerid][pPremiumPoints] += 3;
+				pUpdateInt(playerid, "PremiumPoints", PlayerInfo[playerid][pPremiumPoints]);
+			}
 			case 4: PlayerInfo[playerid][pGiftPoints] += 500;
 			case 5: PlayerInfo[playerid][pOGPoints] += 150;
 			case 6: GivePlayerCash(playerid, 4000000);
 			case 7: PlayerInfo[playerid][pRespect] += 7;
-			case 8: PlayerInfo[playerid][pPremiumPoints] += 6, pUpdateInt(playerid, "PremiumPoints", PlayerInfo[playerid][pPremiumPoints]);
+			case 8:
+			{
+				PlayerInfo[playerid][pPremiumPoints] += 6;
+				pUpdateInt(playerid, "PremiumPoints", PlayerInfo[playerid][pPremiumPoints]);
+			}
 			case 9: GivePlayerCash(playerid, 6000000);
 			case 10: InsertVehicle(playerid, 18, true);
 		}
+
 		SendMsg(playerid, COLOR_SERVER, "PayDay >> {ffffff}Ai colectat recompensa Zilei %d.", PlayerInfo[playerid][pZiua]);
 		PlayerInfo[playerid][pZiuaColectat] = true;
-		pUpdateInt(playerid, "ZiuaColectat", PlayerInfo[playerid][pZiuaColectat]);
-		if(HavePremium(playerid)){
-			PlayerInfo[playerid][pPremiumPoints] ++;
+		pUpdateInt(playerid, "ZiuaColectat", 1);
+
+		if (hasPremium)
+		{
+			PlayerInfo[playerid][pPremiumPoints]++;
 			pUpdateInt(playerid, "PremiumPoints", PlayerInfo[playerid][pPremiumPoints]);
 			SendMsg(playerid, COLOR_SERVER, "PayDay >> {ffffff}Ai primit 1PP deoarece ai Cont Premium si ai luat primul PayDay.");
 		}
 	}
-	if(PlayerInfo[playerid][pActivePotions][1] > gettime())
+
+	if (PlayerInfo[playerid][pActivePotions][1] > gettime())
 	{
 		GivePlayerRP(playerid, 1);
 		SendMsg(playerid, COLOR_SERVER, "Potions >> {ffffff}Ai primit un punct de respect deoarece folosesti epic potion.");
 	}
+
+	if (PlayerInfo[playerid][pPayDaysToday] % 2 == 0 && hasPremium)
+	{
+		GivePlayerRP(playerid, 1);
+		SendMsg(playerid, COLOR_SERVER, "Premium >> {ffffff}Ai primit un punct de respect deoarece ai cont premium.");
+	}
+
+	PlayerInfo[playerid][pPayDaysToday]++;
+	pUpdateInt(playerid, "PayDaysToday", PlayerInfo[playerid][pPayDaysToday]);
+
+	if (hasSupreme)
+	{
+		GivePlayerRP(playerid, 1);
+		SendMsg(playerid, COLOR_SERVER, "Supreme >> {ffffff}Ai primit un punct de respect deoarece ai cont supreme.");
+	}
+
 	pUpdateInt(playerid, "EscapePoints", PlayerInfo[playerid][pEscapePoints]);
 	pUpdateInt(playerid, "Rob", PlayerInfo[playerid][pRob]);
 	pUpdateInt(playerid, "Respect", PlayerInfo[playerid][pRespect]);
 	pUpdateInt(playerid, "GiftPoints", PlayerInfo[playerid][pGiftPoints]);
 	pUpdateInt(playerid, "OGPoints", PlayerInfo[playerid][pOGPoints]);
 	UpdateLevelBar(playerid);
-	ProgressToPerkMissions(playerid, 8, 1);
-
-	if(PlayerInfo[playerid][pPayDaysToday] % 2 == 0 && HavePremium(playerid))
-	{
-		GivePlayerRP(playerid, 1);
-
-		SendMsg(playerid, COLOR_SERVER, "Premium >> {ffffff}Ai primit un punct de respect deoarece ai cont premium.");
-	}
-
-	PlayerInfo[playerid][pPayDaysToday] ++;
-	pUpdateInt(playerid, "PayDaysToday", PlayerInfo[playerid][pPayDaysToday]);
-
-	if(HaveSupreme(playerid))
-	{
-		GivePlayerRP(playerid, 1);
-
-		SendMsg(playerid, COLOR_SERVER, "Supreme >> {ffffff}Ai primit un punct de respect deoarece ai cont supreme.");
-	}
 
 	return true;
 }
+
 stock weapName(id)
 {
 	new
@@ -19551,27 +19647,29 @@ function LoadPlayerAccount(playerid, session)
 
 	return true;
 }
-function OnPlayerLogin(playerid, password[]){
-	if(!strmatch(password, PlayerInfo[playerid][pKey]))
-	{
-		if(LoginTries[playerid] > 2)
-		{
+
+function OnPlayerLogin(playerid, const password[]) 
+{
+	if (!strmatch(password, PlayerInfo[playerid][pKey])) {
+		if (LoginTries[playerid] >= 3) {
 			SendMsg(playerid, COLOR_SERVER, "Logare >> {ffffff}Ai fost dat afara deoarece ai gresit de prea multe ori parola.");
 			defer KickEx(playerid, PlayerInfo[playerid][pSession]);
 			return true;
 		}
-		SendMsg(playerid, COLOR_SERVER, "Logare >> {ffffff}Ti-ai gresit parola, mai ai %d incercari.", 3 - LoginTries[playerid]);
-		LoginTries[playerid] ++;
+
+		SendMsg(playerid, COLOR_SERVER, "Logare >> {ffffff}Ti-ai gresit parola, mai ai %d incercari.", 3 - (++LoginTries[playerid]));
 		SPD(playerid, DIALOG_LOGIN2, DIALOG_STYLE_PASSWORD, "Logare", "Te rugam introdu-ti parola:", "Logare", "Anuleaza");
+		return true;
 	}
-	else
-	{
-		gString[0] = EOS;
-		mysql_format(SQL, gString, 128, "SELECT * FROM users WHERE `name`='%s' LIMIT 1", GetName(playerid));
-		mysql_tquery(SQL, gString, "LoadPlayerAccount", "id", playerid, PlayerInfo[playerid][pSession]);
-	}
+
+	new name[MAX_PLAYER_NAME];
+	GetPlayerName(playerid, name, sizeof name);
+
+	mysql_format(SQL, gString, sizeof gString, "SELECT * FROM `users` WHERE `name`='%e' LIMIT 1", name);
+	mysql_tquery(SQL, gString, "LoadPlayerAccount", "id", playerid, PlayerInfo[playerid][pSession]);
 	return true;
 }
+
 function OOCNews(color, const string[], va_args<>)
 {
 	gString[0] = (EOS);
@@ -19916,34 +20014,36 @@ CMD:turfs(playerid)
 	TurfsDisp[playerid] = !TurfsDisp[playerid];
 	return true;
 }
-CMD:gdeposit(playerid, params[]){
-	if(!PlayerInfo[playerid][pMember]) return Info(playerid, "Nu esti intr-o factiune.");
-	new x = PlayerInfo[playerid][pMember], suma, item[20];
-	if(sscanf(params, "s[20]d", item, suma)){
+CMD:gdeposit(playerid, params[])
+{
+	new faction = PlayerInfo[playerid][pMember];
+	if (!faction) return Info(playerid, "Nu esti intr-o factiune.");
+
+	extract params -> new string:item[16], amount; else {
 		Info(playerid, "/gdeposit [materials / drugs] [amount]");
-		Info(playerid, "Safe balance: %d materials, %d grams of drugs", FacInfo[x][fMats], FacInfo[x][fDrugs]);
+		Info(playerid, "Safe balance: %d materials, %d grams of drugs", FacInfo[faction][fMats], FacInfo[faction][fDrugs]);
 		return true;
 	}
-	if(suma < 1 || suma > 50000) return true;
-	gString[0] = (EOS);
-	if(!strcmp(item, "materials", true)){
-		if(suma > PlayerInfo[playerid][pMats]) return Info(playerid, "You don't have that amount of materials.");
-		PlayerInfo[playerid][pMats] = PlayerInfo[playerid][pMats] - suma;
-		pUpdateInt(playerid, "Materials", PlayerInfo[playerid][pMats]);
-		FacInfo[x][fMats] += suma;
-		Query_Mysql("UPDATE `factions` SET `Mats`='%d' WHERE `ID`='%d'", FacInfo[x][fMats], x);
+
+	if (!(1 <= amount <= 50_000)) return Info(playerid, "Suma invalida (1 - 50,000).");
+
+	switch (YHash(item, false)) {
+		case _H<materials>: {
+			if (amount > PlayerInfo[playerid][pMats]) return Info(playerid, "You don't have that amount of materials.");
+
+			PlayerInfo[playerid][pMats] -= amount;
+			FacInfo[faction][fMats] += amount;
+
+			pUpdateInt(playerid, "Materials", PlayerInfo[playerid][pMats]);
+			Query_Mysql("UPDATE `factions` SET `Mats` = '%d' WHERE `ID` = '%d'", FacInfo[faction][fMats], faction);
+		}
+		default: return Info(playerid, "Item invalid.");
 	}
-	/*else if(!strcmp(item, "drugs", true)){
-		if(suma > PlayerInfo[playerid][pDrugs]) return Info(playerid, "You don't have that amount of drugs.");
-		PlayerInfo[playerid][pDrugs] = PlayerInfo[playerid][pDrugs] - suma;
-		pUpdateInt(playerid, "Drugs", PlayerInfo[playerid][pDrugs]);
-		FacInfo[x][fDrugs] += suma;
-		Query_Mysql("UPDATE `factions` SET `Drugs`='%d' WHERE `ID`='%d'", FacInfo[x][fDrugs], x);
-	}*/
-	else return Info(playerid, "Item invalid.");
-	Info(playerid, "Ai depozitat %d %s.", suma, item);
+
+	Info(playerid, "Ai depozitat %d %s.", amount, item);
 	return true;
 }
+
 CMD:setguns(playerid)
 {
 	if(!IsAGangMember(playerid)) return Info(playerid, "Nu esti intr-o mafie.");
@@ -20187,44 +20287,66 @@ CMD:mdc(playerid, params[]){
 	if(!strmatch(PlayerInfo[id][pCrime3], "Fara Crima")) Info(playerid, "%s", PlayerInfo[id][pCrime3]); 
 	return true;
 }
-CMD:su(playerid, params[]){
-	if(!IsACop(playerid)) return Info(playerid, "Nu esti politist."); 
-	new id, level, reason[64], reason2[64], ini, string[64];
-	if(sscanf(params, "uis[64]", id, level, reason)) return Info(playerid, "/su [name/playerid] [level] [reason]");
-	mysql_escape_string(reason, reason2);
-	if(id == INVALID_PLAYER_ID) return Info(playerid, "ID-ul este invalid.");
-	if(level < 1 || level > 7) return Info(playerid, "Invalid wanted level (1-6).");
-	if(OnDuty[playerid] != true) return Info(playerid, "Nu esti la datorie.");
-	if(IsACop(id)) return Info(playerid, "You can't suspect a cop.");
-	ini = PlayerInfo[id][pWantedLevel];
-	if(PlayerInfo[id][pJailTime] && PlayerInfo[playerid][pJailed]) return Info(playerid, "You can't suspect an arrested player.");
-	if(level + PlayerInfo[id][pWantedLevel] > 6) PlayerInfo[id][pWantedLevel] = 6;
-	else PlayerInfo[id][pWantedLevel] = level+PlayerInfo[id][pWantedLevel];
-	format(string, 64, "Unknown");
-	format(PlayerInfo[id][pVictim], 25, string, 0);
-	pUpdateStr(id, "Victim", PlayerInfo[id][pVictim]); format(PlayerInfo[id][pAccused], 25, GetName(playerid)); pUpdateStr(id, "Accused", PlayerInfo[id][pAccused]);
-	if(strcmp(PlayerInfo[id][pCrime1], "Fara Crima", true) == 0){
-		format(string, 64, "%s", reason2);
-		format(PlayerInfo[id][pCrime1], 25, string); pUpdateStr(id, "Crime1", PlayerInfo[id][pCrime1]);
-	} else if(strcmp(PlayerInfo[id][pCrime2], "Fara Crima", true) == 0){
-		format(string, 64, "%s", reason2);
-		format(PlayerInfo[id][pCrime2], 25, string); pUpdateStr(id, "Crime2", PlayerInfo[id][pCrime2]);
-	} else if(strcmp(PlayerInfo[id][pCrime3], "Fara Crima", true) == 0){
-		format(string, 64, "%s", reason2);
-		format(PlayerInfo[id][pCrime3], 25, string); pUpdateStr(id, "Crime3", PlayerInfo[id][pCrime3]);
-	} else if(strcmp(PlayerInfo[id][pCrime1], "Fara Crima", true) == 0 && strcmp(PlayerInfo[id][pCrime2], "Fara Crima", true) == 0 && strcmp(PlayerInfo[id][pCrime3], "Fara Crima", true) == 0){ }
-	else {
-		format(string, 64, "%s", reason2); format(PlayerInfo[id][pCrime1], 25, string); pUpdateStr(id, "Crime1", PlayerInfo[id][pCrime1]); format(string, 64, "Fara Crima");
-		format(PlayerInfo[id][pCrime2], 25, string); format(PlayerInfo[id][pCrime3], 25, string); pUpdateStr(id, "Crime2", PlayerInfo[id][pCrime2]); pUpdateStr(id, "Crime3", PlayerInfo[id][pCrime3]);
-	} SetPlayerWantedLevel(id, PlayerInfo[id][pWantedLevel]); ini = PlayerInfo[id][pWantedLevel]-ini;
-	SendMsg(id, COLOR_RED, "Server >> {ffffff}Ai comis o crima: %s, raportat de: %s. W: +%d.",reason2,GetName(playerid),level);
-	SendFamilyMessage(1, 0x2641FEAA, "Dispecerat >> {ffffff}%s [%d] a comis o crima: %s, raportat de: %s. W: +%d.", GetName(id), id, reason2, GetName(playerid), level);
+
+CMD:su(playerid, params[])
+{
+	if (!IsACop(playerid)) return Info(playerid, "Nu esti politist.");
+	if (!OnDuty[playerid]) return Info(playerid, "Nu esti la datorie.");
+
+	extract params -> new player:id, level, string:reason[64]; else return Info(playerid, "/su [name/playerid] [level] [reason]");
+	if (id == INVALID_PLAYER_ID || !IsPlayerConnected(id)) return Info(playerid, "ID-ul este invalid.");
+	if (!(1 <= level <= 6)) return Info(playerid, "Invalid wanted level (1-6).");
+	if (IsACop(id) || PlayerInfo[id][pJailTime] && PlayerInfo[id][pJailed]) return Info(playerid, "Nu poti folosi aceasta comanda pe acest player!");
+
+	new copName[MAX_PLAYER_NAME], targetName[MAX_PLAYER_NAME];
+	GetPlayerName(playerid, copName, sizeof copName);
+	GetPlayerName(id, targetName, sizeof targetName);
+
+	new wanted = PlayerInfo[id][pWantedLevel] + level;
+	if (wanted > 6) wanted = 6;
+	PlayerInfo[id][pWantedLevel] = wanted;
+	SetPlayerWantedLevel(id, wanted);
+	pUpdateInt(id, "WantedLevel", wanted);
+
+	strcopy(PlayerInfo[id][pVictim], "Unknown", 25);
+	strcopy(PlayerInfo[id][pAccused], copName, 25);
+	pUpdateStr(id, "Victim", PlayerInfo[id][pVictim]);
+	pUpdateStr(id, "Accused", PlayerInfo[id][pAccused]);
+
+	if (YHash(PlayerInfo[id][pCrime1], false) == _H<Fara Crima>)
+	{
+		strcopy(PlayerInfo[id][pCrime1], reason, 25);
+		pUpdateStr(id, "Crime1", PlayerInfo[id][pCrime1]);
+	}
+	else if (YHash(PlayerInfo[id][pCrime2], false) == _H<Fara Crima>)
+	{
+		strcopy(PlayerInfo[id][pCrime2], reason, 25);
+		pUpdateStr(id, "Crime2", PlayerInfo[id][pCrime2]);
+	}
+	else if (YHash(PlayerInfo[id][pCrime3], false) == _H<Fara Crima>)
+	{
+		strcopy(PlayerInfo[id][pCrime3], reason, 25);
+		pUpdateStr(id, "Crime3", PlayerInfo[id][pCrime3]);
+	}
+	else
+	{
+		strcopy(PlayerInfo[id][pCrime1], reason, 25);
+		strcopy(PlayerInfo[id][pCrime2], "Fara Crima", 25);
+		strcopy(PlayerInfo[id][pCrime3], "Fara Crima", 25);
+		pUpdateStr(id, "Crime1", PlayerInfo[id][pCrime1]);
+		pUpdateStr(id, "Crime2", PlayerInfo[id][pCrime2]);
+		pUpdateStr(id, "Crime3", PlayerInfo[id][pCrime3]);
+	}
+
 	wantedlost[id] = 15;
-	pUpdateInt(id, "WantedLevel", PlayerInfo[id][pWantedLevel]);
-	WantedPoints[id] = PlayerInfo[id][pWantedLevel] * 2;
-	playerTextDrawShow(id, WantedText, "WANTED SCADE IN: ~r~%d MINUTE", wantedlost[id]);
+	WantedPoints[id] = wanted * 2;
+	playerTextDrawShow(id, WantedText, "WANTED SCADE IN: ~r~%d MINUTE", 15);
+
+	SendMsg(id, COLOR_RED, "Server >> {ffffff}Ai comis o crima: %s, raportat de: %s. W: +%d.", reason, copName, level);
+	SendFamilyMessage(1, 0x2641FEAA, "Dispecerat >> {ffffff}%s [%d] a comis o crima: %s, raportat de: %s. W: +%d.", targetName, id, reason, copName, level);
 	return true;
 }
+
 CMD:wanted(playerid){
 	if(!IsACop(playerid) && !PlayerInfo[playerid][pAdmin]) return Info(playerid, "Nu esti politist.");
 	new count, string[128];
@@ -20629,86 +20751,106 @@ CMD:fnc(playerid, params[]){
 	SPD(id, DIALOG_CHANGENAME, DIALOG_STYLE_INPUT, "Schimbare fortata a numelui", "Intordu noul nume:", "Ok", "Cancel");	
 	return true;
 }
-CMD:cn(playerid, params[]){
-	if(!PlayerInfo[playerid][pAdmin]) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
-	new id;
-	if(sscanf(params, "u", id)) return Info(playerid, "/cn [playerid/name]");
-	if(id == INVALID_PLAYER_ID) return Info(playerid, "Acest jucator nu este conectat."); 
-	if(!strcmp(WantName[id], "NULL", true)) return Info(playerid, "Acest jucator nu a cerut schimbarea numelui.");
-	SendAdmins(COLOR_RED, "Admin >> {ffffff}%s a respins cererea lui %s de schimbare a numelui.", 1,GetName(playerid), GetName(id));
-	Info(id, "%s ti-a respins cererea de schimbare a numelui.", GetName(playerid));
-	format(WantName[id], MAX_PLAYER_NAME, "NULL");
+
+CMD:cn(playerid, params[]) {
+	if (!PlayerInfo[playerid][pAdmin]) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
+
+	extract params -> new player:id; else return Info(playerid, "/cn [playerid/name]");
+	if (id == INVALID_PLAYER_ID || !IsPlayerConnected(id)) return Info(playerid, "Acest jucator nu este conectat.");
+	if (YHash(WantName[id], false) == _H<NULL>) return Info(playerid, "Acest jucator nu a cerut schimbarea numelui.");
+
+	new adminName[MAX_PLAYER_NAME], targetName[MAX_PLAYER_NAME];
+	GetPlayerName(playerid, adminName, sizeof adminName);
+	GetPlayerName(id, targetName, sizeof targetName);
+
+	WantName[id][0] = EOS;
+
+	SendAdmins(COLOR_RED, "Admin >> {ffffff}%s a respins cererea lui %s de schimbare a numelui.", 1, adminName, targetName);
+	Info(id, "%s ti-a respins cererea de schimbare a numelui.", adminName);
 	return true;
 }
-CMD:an(playerid, params[]){
-	if(!PlayerInfo[playerid][pAdmin]) return SendMsg(playerid, COLOR_SERVER, AdminOnly); 
-	new id;
-	if(sscanf(params, "u", id)) return Info(playerid, "/an [playerid/name]"); 
-	if(id == INVALID_PLAYER_ID) return Info(playerid, "Acest jucator nu este conectat.");
-	if(!strcmp(WantName[id], "NULL", true)) return Info(playerid, "Acest player nu a cerut sa-si schimbe numele.");
-	gString[0] = (EOS);
-	mysql_format(SQL, gString, sizeof gString, "SELECT * FROM `users` WHERE `name` = '%s'", WantName[id]);
-	mysql_tquery(SQL, gString, "ChangeName", "ddd",playerid, id, PlayerInfo[playerid][pSession]);
+
+CMD:an(playerid, params[])
+{
+	if (!PlayerInfo[playerid][pAdmin]) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
+
+	extract params -> new player:id; else return Info(playerid, "/an [playerid/name]");
+	if (id == INVALID_PLAYER_ID || !IsPlayerConnected(id)) return Info(playerid, "Acest jucator nu este conectat.");
+	if (YHash(WantName[id], false) == _H<NULL>) return Info(playerid, "Acest player nu a cerut sa-si schimbe numele.");
+
+	mysql_format(SQL, gString, sizeof gString, "SELECT `id` FROM `users` WHERE `name` = '%e' LIMIT 1", WantName[id]);
+	mysql_tquery(SQL, gString, "ChangeName", "ddd", playerid, id, PlayerInfo[playerid][pSession]);
 	return true;
 }
+
 function ChangeName(playerid, id, session)
 {
-	if(PlayerInfo[playerid][pSession] != session) return true;
-	if(cache_num_rows())
-	{
+	if (PlayerInfo[playerid][pSession] != session) return true;
+
+	if (cache_num_rows()) {
 		format(WantName[id], MAX_PLAYER_NAME, "NULL");
 		Info(playerid, "Acest nume exista deja.");
 		Info(id, "Numele cerut de tine exista deja.");
 		return true;
 	}
-	if(PlayerInfo[id][pPremiumPoints] < GetShopPrice(id, 1) && fnc[id] != true)
-	{
+
+	if (PlayerInfo[id][pPremiumPoints] < GetShopPrice(id, 1) && !fnc[id]) {
+		format(WantName[id], MAX_PLAYER_NAME, "NULL");
 		Info(id, "Nu ai suficiente PP.");
 		Info(playerid, "Nu are suficiente PP.");
-		format(WantName[id], MAX_PLAYER_NAME, "NULL");
 		return true;
 	}
-	if(PlayerInfo[id][pHouse] != 0)
-	{
-		format(HouseInfo[PlayerInfo[id][pHouse]][hOwner], MAX_PLAYER_NAME, "%s", WantName[id]);
-		UpdateLabel(1, PlayerInfo[id][pHouse]);
-		Query_Mysql("UPDATE `houses` SET `Owner` = '%s' WHERE `Owner` = '%s'", WantName[id], GetName(id));
+
+	new adminName[MAX_PLAYER_NAME], oldName[MAX_PLAYER_NAME], newName[MAX_PLAYER_NAME];
+	GetPlayerName(playerid, adminName, sizeof adminName);
+	GetPlayerName(id, oldName, sizeof oldName);
+	strcopy(newName, WantName[id], sizeof newName);
+
+	new house = PlayerInfo[id][pHouse];
+	if (house > 0) {
+		strcopy(HouseInfo[house][hOwner], newName, MAX_PLAYER_NAME);
+		UpdateLabel(1, house);
+		Query_Mysql("UPDATE `houses` SET `Owner` = '%e' WHERE `Owner` = '%e'", newName, oldName);
 	}
-	if(PlayerInfo[id][pBizz] != 0)
-	{
-		format(BizzInfo[PlayerInfo[id][pBizz]][bOwner], MAX_PLAYER_NAME, "%s", WantName[id]);
-		UpdateLabel(2, PlayerInfo[id][pBizz]);
-		Query_Mysql("UPDATE `bizz` SET `Owner` = '%s' WHERE `Owner` = '%s'", WantName[id], GetName(id));
+
+	new bizz = PlayerInfo[id][pBizz];
+	if (bizz > 0) {
+		strcopy(BizzInfo[bizz][bOwner], newName, MAX_PLAYER_NAME);
+		UpdateLabel(2, bizz);
+		Query_Mysql("UPDATE `bizz` SET `Owner` = '%e' WHERE `Owner` = '%e'", newName, oldName);
 	}
-	if(PlayerInfo[id][pOwnedJob] != 0)
-	{
-		format(JobInfo[PlayerInfo[id][pOwnedJob]][jOwner], MAX_PLAYER_NAME, "%s", WantName[id]);
-		UpdateLabel(3, PlayerInfo[id][pOwnedJob]);
-		Query_Mysql("UPDATE `bizz` SET `Owner` = '%s' WHERE `Owner` = '%s'", WantName[id], GetName(id));
+
+	new job = PlayerInfo[id][pOwnedJob];
+	if (job > 0) {
+		strcopy(JobInfo[job][jOwner], newName, MAX_PLAYER_NAME);
+		UpdateLabel(3, job);
+		Query_Mysql("UPDATE `jobs` SET `Owner` = '%e' WHERE `Owner` = '%e'", newName, oldName);
 	}
-	for(new i; i < MAX_PERSONAL_VEHICLES; i++)
-	{
-		if(PlayerInfo[id][pVeh][i] != -1)
-		{
-			format(CarOwner[id][i], MAX_PLAYER_NAME, "%s", WantName[id]);
-			Query_Mysql("UPDATE `cars` SET `Owner` = '%s' WHERE `ID` = '%d'", WantName[id], PlayerInfo[id][pVeh][i]);
+
+	for (new i; i < MAX_PERSONAL_VEHICLES; i++) {
+		new vehId = PlayerInfo[id][pVeh][i];
+		if (vehId != -1) {
+			strcopy(CarOwner[id][i], newName, MAX_PLAYER_NAME);
+			Query_Mysql("UPDATE `cars` SET `Owner` = '%e' WHERE `ID` = '%d'", newName, vehId);
 		}
 	}
-	if(fnc[id] != true)
-	{
-		BuyFromShop(id, 1);
-	}
-	pUpdateStr(id, "name", WantName[id]);
-	SendAdmins(COLOR_RED, "Admin >> {ffffff}%s a schimbat numele lui %s in %s.", 1, GetName(playerid), GetName(id), WantName[id]);
-	format(PlayerInfo[id][pNormalName], MAX_PLAYER_NAME, "%s", WantName[id]);
-	SetPlayerName(id, WantName[id]);
+
+	if (!fnc[id]) BuyFromShop(id, 1);
+
+	strcopy(PlayerInfo[id][pNormalName], newName, MAX_PLAYER_NAME);
 	format(WantName[id], MAX_PLAYER_NAME, "NULL");
-	va_PlayerTextDrawSetString(id, NamePTD, "%s(~g~~h~%d~w~~h~)", GetName(id), id);
+	fnc[id] = false;
+
+	pUpdateStr(id, "name", newName);
+	SetPlayerName(id, newName);
+
+	SendAdmins(COLOR_RED, "Admin >> {ffffff}%s a schimbat numele lui %s in %s.", 1, adminName, oldName, newName);
+	va_PlayerTextDrawSetString(id, NamePTD, "%s(~g~~h~%d~w~~h~)", newName, id);
 	PlayerTextDrawShow(id, NamePTD);
 	Info(id, "Cererea de schimbare a numelui ti-a fost acceptata.");
-	fnc[id] = false;
 	return true;
 }
+
 CMD:rangefreeze(playerid, params[]){
 	if(PlayerInfo[playerid][pAdmin] < 2) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
 	new range;
@@ -20781,65 +20923,69 @@ CMD:rangeskin(playerid, params[])
 
 	return true;
 }
-CMD:giveall(playerid, params[]){
-	if(PlayerInfo[playerid][pAdmin] < 6) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
-	new item[20], amount;
-	if(sscanf(params, "s[20]i", item, amount)){ 
-		Info(playerid, "/giveall [item] [amount]"); 
+CMD:giveall(playerid, params[])
+{
+	if (PlayerInfo[playerid][pAdmin] < 6) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
+
+	extract params -> new string:item[16], amount; else {
+		Info(playerid, "/giveall [item] [amount]");
 		Info(playerid, "Items: money, pp, rp, jobboost, giftpoints, ogpoints, spin");
 		return true;
 	}
-	if(amount < 1) return Info(playerid, "Valorea nu poate fi mai mica decat 1.");
-	if(strcmp(item, "money", true) == 0){
-		if(amount > 10000000) return Info(playerid, "Max $10, 000, 000."); 
-		foreach(new i : Player) GivePlayerCash(i, amount);
-	}
-	else if(strcmp(item, "pp", true) == 0){
-		if(amount > 10) return Info(playerid, "Max 10 PP.");
-		foreach(new i : Player){
-			PlayerInfo[i][pPremiumPoints] += amount;
-			pUpdateInt(i, "PremiumPoints", PlayerInfo[i][pPremiumPoints]);
+
+	if (amount < 1) return Info(playerid, "Valorea nu poate fi mai mica decat 1.");
+
+	switch (YHash(item, false)) {
+		case _H<money>: {
+			if (amount > 10_000_000) return Info(playerid, "Max $10, 000, 000.");
+			foreach (new i : Player) GivePlayerCash(i, amount);
 		}
-	}
-	else if(strcmp(item, "rp", true) == 0){
-		if(amount > 10) return Info(playerid, "Max 10 RP.");
-		foreach(new i : Player){
-			GivePlayerRP(i, amount);
+		case _H<pp>: {
+			if (amount > 10) return Info(playerid, "Max 10 PP.");
+			foreach (new i : Player) {
+				PlayerInfo[i][pPremiumPoints] += amount;
+				pUpdateInt(i, "PremiumPoints", PlayerInfo[i][pPremiumPoints]);
+			}
 		}
-	}
-	else if(strcmp(item, "jobboost", true) == 0){
-		if(amount > 5) return Info(playerid, "Max 5 hours job boost.");
-		foreach(new i : Player){
-			PlayerInfo[i][pJobBoost] += amount;
-			pUpdateInt(i, "JobBoost", PlayerInfo[i][pJobBoost]);
+		case _H<rp>: {
+			if (amount > 10) return Info(playerid, "Max 10 RP.");
+			foreach (new i : Player) GivePlayerRP(i, amount);
 		}
-	}
-	else if(strcmp(item, "giftpoints", true) == 0){
-		if(amount > 1000) return Info(playerid, "Max 1000 GiftPoints.");
-		foreach(new i : Player){
-			PlayerInfo[i][pGiftPoints] += amount;
-			pUpdateInt(i, "GiftPoints", PlayerInfo[i][pGiftPoints]);
+		case _H<jobboost>: {
+			if (amount > 5) return Info(playerid, "Max 5 hours job boost.");
+			foreach (new i : Player) {
+				PlayerInfo[i][pJobBoost] += amount;
+				pUpdateInt(i, "JobBoost", PlayerInfo[i][pJobBoost]);
+			}
 		}
-	} 
-	else if(strcmp(item, "ogpoints", true) == 0){
-		if(amount > 500) return Info(playerid, "Max 500 ogpoints.");
-		foreach(new i : Player){
-			PlayerInfo[i][pOGPoints] += amount;
-			pUpdateInt(i, "OGPoints", PlayerInfo[i][pOGPoints]);
+		case _H<giftpoints>: {
+			if (amount > 1000) return Info(playerid, "Max 1000 GiftPoints.");
+			foreach (new i : Player) {
+				PlayerInfo[i][pGiftPoints] += amount;
+				pUpdateInt(i, "GiftPoints", PlayerInfo[i][pGiftPoints]);
+			}
 		}
-	}
-	else if(strcmp(item, "spin", true) == 0){
-		if(amount > 500) return Info(playerid, "Max 500 spin.");
-		foreach(new i : Player){
-			PlayerInfo[i][pSpin] += amount;
-			pUpdateInt(i, "Spin", PlayerInfo[i][pSpin]);
+		case _H<ogpoints>: {
+			if (amount > 500) return Info(playerid, "Max 500 ogpoints.");
+			foreach (new i : Player) {
+				PlayerInfo[i][pOGPoints] += amount;
+				pUpdateInt(i, "OGPoints", PlayerInfo[i][pOGPoints]);
+			}
 		}
-		
+		case _H<spin>: {
+			if (amount > 500) return Info(playerid, "Max 500 spin.");
+			foreach (new i : Player) {
+				PlayerInfo[i][pSpin] += amount;
+				pUpdateInt(i, "Spin", PlayerInfo[i][pSpin]);
+			}
+		}
+		default: return Info(playerid, "Item invalid.");
 	}
-	else return Info(playerid, "Item invalid.");
+
 	va_SendClientMessageToAll(COLOR_SERVER, "Bonus >> {ffffff}%s a dat %s %s jucatorilor conectati.", GetName(playerid), FormatNumber(amount), item);
 	return true;
-}		
+}
+
 CMD:kick(playerid, params[]){
 	if(!PlayerInfo[playerid][pAdmin] && PlayerInfo[playerid][pHelper] < 2) return SendMsg(playerid, COLOR_SERVER, AdminOnly); 
 	new id, reason[64];
@@ -21636,22 +21782,31 @@ CMD:dav(playerid){
 	Iter_Clear(SpawnVehs);
 	return true;
 }
-CMD:veh(playerid, params[]){
-	if(!PlayerInfo[playerid][pAdmin]) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
-	if(PlayerInfo[playerid][pWantedLevel]) return Info(playerid, "Nu poti folosi aceasta comanda deoarece ai wanted.");
-	new Float: X, Float: Y, Float: Z, Float: Angle, model, vehid;
-	if(sscanf(params, "i", model)) return Info(playerid, "/veh [model]");
-	if(model < 400 || model > 611) return Info(playerid, "Vehicul invalid.");
-	GetPlayerPos(playerid, X, Y, Z);
-	GetPlayerFacingAngle(playerid, Angle);
-	vehid = CreateVehicleEx(model, X, Y, Z, Angle, random(256), random(256), -1);
+
+CMD:veh(playerid, params[])
+{
+	if (!PlayerInfo[playerid][pAdmin]) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
+	if (PlayerInfo[playerid][pWantedLevel]) return Info(playerid, "Nu poti folosi aceasta comanda deoarece ai wanted.");
+
+	extract params -> new model; else return Info(playerid, "/veh [model]");
+	if (!(400 <= model <= 611)) return Info(playerid, "Vehicul invalid.");
+
+	new Float:x, Float:y, Float:z, Float:a;
+	GetPlayerPos(playerid, x, y, z);
+	GetPlayerFacingAngle(playerid, a);
+
+	new vehid = CreateVehicleEx(model, x, y, z, a, random(256), random(256), -1);
+	if (vehid == INVALID_VEHICLE_ID || !vehid) return true;
+
 	LinkVehicleToInterior(vehid, GetPlayerInterior(playerid));
 	SetVehicleVirtualWorld(vehid, GetPlayerVirtualWorld(playerid));
 	PutPlayerInVehicleEx(playerid, vehid, 0);
 	Iter_Add(SpawnVehs, vehid);
+
 	SendAdmins(COLOR_RED, "Admin >> {ffffff}%s a creat un %s, id: %d, vehicule create: %d", 1, GetName(playerid), GetVehicleName(model), vehid, Iter_Count(SpawnVehs));
 	return true;
-}	
+}
+
 CMD:fv(playerid)
 {
 	if(!PlayerInfo[playerid][pAdmin] && !HaveVIP(playerid) && !HaveSupreme(playerid)) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
@@ -21760,50 +21915,56 @@ CMD:gotoevent(playerid){
 	Iter_Add(AtEvent, playerid);
 	return true;
 }	
-CMD:cancel(playerid, params[]){
-	new option[64];
-	if(sscanf(params, "s[64]",option)) Info(playerid, "/cancel [service]");
-	if(strcmp(option,"drugs",true) == 0){
-		if(DrugOffer[playerid] == -1) return true;
-		DrugOffer[playerid] = -1; DrugPrice[playerid] = 0; DrugGram[playerid] = 0; 
+CMD:cancel(playerid, params[])
+{
+	extract params -> new string:option[16]; else return Info(playerid, "/cancel [service]");
+
+	switch (YHash(option, false)) {
+		case _H<drugs>: {
+			if (DrugOffer[playerid] == -1) return true;
+			DrugOffer[playerid] = -1; DrugPrice[playerid] = 0; DrugGram[playerid] = 0;
+		}
+		case _H<materials>: {
+			if (MatsOffer[playerid] == -1) return true;
+			MatsOffer[playerid] = -1; MatsPrice[playerid] = 0; MatsAmmo[playerid] = 0;
+		}
+		case _H<gun>: {
+			if (SellgunOffer[playerid] == -1) return true;
+			SellgunOffer[playerid] = -1; SellgunPrice[playerid] = 0;
+			SellgunMats[playerid] = 0; SellgunAmmo[playerid] = 0; SellgunID[playerid] = 0;
+		}
+		case _H<live>: {
+			if (LiveOffer[playerid] == -1) return true;
+			LiveOffer[playerid] = -1;
+		}
+		case _H<ticket>: {
+			if (TicketOffer[playerid] == -1) return true;
+			TicketOffer[playerid] = -1;
+			TicketMoney[playerid] = 0;
+		}
+		case _H<uber>: {
+			if (!Iter_Contains(UberCalls, playerid)) return true;
+			Iter_Remove(UberCalls, playerid);
+			Info(playerid, "Ti-ai anulat apelul.");
+			SendFamilyMessage(6, GetFactionColor(6), "%s [%d] si-a anulat apelul.", GetName(playerid), playerid);
+		}
+		case _H<paramedic>: {
+			if (!Iter_Contains(ParamedicCalls, playerid)) return true;
+			Iter_Remove(ParamedicCalls, playerid);
+			Info(playerid, "Ti-ai anulat apelul.");
+			SendFamilyMessage(7, GetFactionColor(7), "%s [%d] si-a anulat apelul.", GetName(playerid), playerid);
+		}
+		case _H<glovo>: {
+			if (!Iter_Contains(GlovoCalls, playerid)) return true;
+			Iter_Remove(GlovoCalls, playerid);
+			Info(playerid, "Ti-ai anulat apelul.");
+			SendFamilyMessage(8, GetFactionColor(8), "%s [%d] si-a anulat apelul.", GetName(playerid), playerid);
+		}
 	}
-	else if(!strcmp(option,"materials",true)){
-		if(MatsOffer[playerid] == -1) return true;
-		MatsOffer[playerid] = -1; MatsPrice[playerid] = 0; MatsAmmo[playerid] = 0; 
-	}
-	else if(!strcmp(option,"gun",true)){
-		if(SellgunOffer[playerid] == -1) return true;
-		SellgunOffer[playerid] = -1; SellgunPrice[playerid] = 0; SellgunMats[playerid] = 0;
-		SellgunAmmo[playerid] = 0; SellgunID[playerid] = 0; 
-	}
-	else if(!strcmp(option,"live",true)){
-		if(LiveOffer[playerid] == -1) return true;
-		LiveOffer[playerid] = -1; 
-	}
-	else if(!strcmp(option,"ticket",true)){
-		if(TicketOffer[playerid] == -1) return true;
-		TicketOffer[playerid] = -1; TicketMoney[playerid] = 0; 
-	}
-	else if(!strcmp(option,"uber",true)){
-		if(!Iter_Contains(UberCalls, playerid)) return true;
-		Iter_Remove(UberCalls, playerid);
-		Info(playerid, "Ti-ai anulat apelul.");
-		SendFamilyMessage(6, GetFactionColor(6), "%s [%d] si-a anulat apelul.", GetName(playerid), playerid); 
-	}
-	else if(!strcmp(option,"paramedic",true)){
-		if(!Iter_Contains(ParamedicCalls, playerid)) return true;
-		Iter_Remove(ParamedicCalls, playerid);
-		Info(playerid, "Ti-ai anulat apelul.");
-		SendFamilyMessage(7, GetFactionColor(7), "%s [%d] si-a anulat apelul.", GetName(playerid), playerid); 
-	}
-	else if(!strcmp(option,"glovo",true)){
-		if(!Iter_Contains(GlovoCalls, playerid)) return true;
-		Iter_Remove(GlovoCalls, playerid);
-		Info(playerid, "Ti-ai anulat apelul.");
-		SendFamilyMessage(8, GetFactionColor(8), "%s [%d] si-a anulat apelul.", GetName(playerid), playerid); 
-	}
+
 	return true;
 }
+
 CMD:dice(playerid, params[]){
 	if(BizzInfo[InBiz[playerid]][bType] != 4) return Info(playerid, "You can use this command only in casinos.");
 	new id, money;
@@ -22193,77 +22354,103 @@ function ChangeFreqPass(playerid, freq, password[20], session){
 	Iter_Clear(WithFreq[freq]);
 	return true;
 }
+
 CMD:freq(playerid, params[]){
-	if(WTChannel[playerid] == 0) return Info(playerid, "Nu esti intr-o frecventa.");
-	new action[10],password[20],freq; 
-	if(sscanf(params, "s[10]S(q)[20]", action, password)){
+	if(!WTChannel[playerid]) return Info(playerid, "Nu esti intr-o frecventa.");
+
+    extract params -> new string:action[10], string:password[20], freq; else {
 		Info(playerid, "/freq [action] [value]");
 		Info(playerid, "Actions: password, members");
-		return true;
+		return true;	
 	}
-	if(strcmp(action,"members",true) == 0){
-		Info(playerid, "---- Broadcasting on frequency %d ----", WTChannel[playerid]);
-		foreach(new i : WithFreq[freq])
-		{
-			Info(playerid, "(%d) %s", i, GetName(i));
+
+	switch(YHash(action)) {
+		case _H<members>: {
+			Info(playerid, "---- Broadcasting on frequency %d ----", WTChannel[playerid]);
+		    foreach(new i : WithFreq[freq]) Info(playerid, "(%d) %s", i, GetName(i));
 		}
-	} 
-	else if(strcmp(action,"password",true) == 0){
-		gString[0] = (EOS);
-		mysql_format(SQL, gString, 128, "SELECT * FROM `frequencies` WHERE `ownerid`='%d'", PlayerInfo[playerid][pSQLID]);
-		mysql_tquery(SQL, gString, "ChangeFreqPass", "idsd", playerid, freq, password, PlayerInfo[playerid][pSession]);
-	} 
+		case _H<password>: {
+			gString[0] = (EOS);
+		    mysql_format(SQL, gString, 128, "SELECT * FROM `frequencies` WHERE `ownerid`='%d'", PlayerInfo[playerid][pSQLID]);
+		    mysql_tquery(SQL, gString, "ChangeFreqPass", "idsd", playerid, freq, password, PlayerInfo[playerid][pSession]);
+		}
+	}
 	return true;
 }
+
 CMD:wt(playerid, params[]){
 	if(!PlayerInfo[playerid][pWTalkie]) return Info(playerid, "Nu ai un Walkie Talkie.");
-	if(WTChannel[playerid] == 0) return Info(playerid, "Nu esti intr-o frecventa.");
+	if(!WTChannel[playerid]) return Info(playerid, "Nu esti intr-o frecventa.");
 	if(PlayerInfo[playerid][pMuteTime]) return SendMsg(playerid, COLOR_SERVER, "Mute >> {ffffff}Mai ai mute pentru %d minute.", PlayerInfo[playerid][pMuteTime]);
 	if(LastWT[playerid] + 3 > gettime()) return SendMsg(playerid, COLOR_SERVER, "WT >> {ffffff}Asteapta %d secunde.", (LastWT[playerid] + 3) - gettime());
-	new msg[128];
-	if(sscanf(params, "s[128]", msg)) return Info(playerid, "/wt [message]");
-	foreach(new i : WithFreq[WTChannel[playerid]])
-	{
-		SendMsg(i, 0x00b503ff, "[freq %d] %s: %s", WTChannel[playerid], GetGameName(playerid), msg); 
-	}
+
+	extract params -> new string:msg[128]; else return Info(playerid, "/wt [message]");
+
+	foreach(new i : WithFreq[WTChannel[playerid]]) SendMsg(i, 0x00b503ff, "[freq %d] %s: %s", WTChannel[playerid], GetGameName(playerid), msg); 
+	
 	LastWT[playerid] = gettime();
 	return true;
 }
+
 CMD:arrest(playerid, params[])
 {
-	if(!IsACop(playerid)) return Info(playerid, "Nu esti Politist.");
-	if(OnDuty[playerid] != true) return Info(playerid, "Nu esti la datorie.");
-	new id, time;
-	if(sscanf(params, "u", id)) return Info(playerid, "/arrest [name/playerid]");
-	if(id == INVALID_PLAYER_ID || !IsPlayerConnected(id)) return Info(playerid, "ID-ul este invalid.");
-	if(PlayerInfo[id][pWantedLevel] < 1) return Info(playerid, "This player don't have wanted.");
-	if(GetDistanceBetweenPlayers(playerid, id) > 5) return Info(playerid, "This player is not near you.");
-	if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER && GetPlayerVehicleID(playerid) == GetPlayerVehicleID(id) && (IsPlayerInRangeOfPoint(playerid, 10.0, 1525.2217, -1677.8744, 5.8906) || IsPlayerInRangeOfPoint(playerid, 6.0, 268.9264, 81.9687, 1001.0391)))
+	if (!IsACop(playerid)) return Info(playerid, "Nu esti Politist.");
+	if (!OnDuty[playerid]) return Info(playerid, "Nu esti la datorie.");
+
+	new id;
+	if (sscanf(params, "u", id)) return Info(playerid, "/arrest [name/playerid]");
+	if (id == INVALID_PLAYER_ID || !IsPlayerConnected(id)) return Info(playerid, "ID-ul este invalid.");
+
+	new wanted = PlayerInfo[id][pWantedLevel];
+	if (wanted < 1) return Info(playerid, "This player don't have wanted.");
+	if (GetDistanceBetweenPlayers(playerid, id) > 5.0) return Info(playerid, "This player is not near you.");
+
+	new vehid = GetPlayerVehicleID(playerid);
+	if (GetPlayerState(playerid) != PLAYER_STATE_DRIVER || !vehid || vehid != GetPlayerVehicleID(id)) return true;
+	if (!IsPlayerInRangeOfPoint(playerid, 10.0, 1525.2217, -1677.8744, 5.8906) && !IsPlayerInRangeOfPoint(playerid, 6.0, 268.9264, 81.9687, 1001.0391)) return true;
+
+	new time = wanted * 4, copName[MAX_PLAYER_NAME], targetName[MAX_PLAYER_NAME];
+	GetPlayerName(playerid, copName, sizeof copName);
+	GetPlayerName(id, targetName, sizeof targetName);
+
+	pUpdateInt(playerid, "Raport", ++PlayerInfo[playerid][pRaport]);
+
+	PlayerInfo[id][pJailTime] = time;
+	PlayerInfo[id][pJailed] = 1;
+	PlayerInfo[id][pWantedLevel] = 0;
+	WantedPoints[id] = 0;
+
+	pUpdateInt(id, "Jailed", 1);
+	pUpdateInt(id, "WantedLevel", 0);
+
+	ResetPlayerWeapons(id);
+	SetPlayerWantedLevel(id, 0);
+	PlayerTextDrawHide(id, WantedText);
+	SetPlayerInterior(id, 6);
+	SetPlayerVirtualWorld(id, 1);
+	SetPlayerPosEx(id, 263.8704, 77.0021, 1001.0391);
+
+	if (CP[id] > 0)
 	{
-		PlayerInfo[playerid][pRaport] ++;
-		pUpdateInt(playerid, "Raport", PlayerInfo[playerid][pRaport]);
-		time = PlayerInfo[id][pWantedLevel] * 4;
-		ResetPlayerWeapons(id);
-		PlayerInfo[id][pJailTime] = time;
-		SetPlayerWantedLevel(id, 0);
-		PlayerTextDrawHide(id, WantedText);
-		SetPlayerInterior(id, 6);
-		SetPlayerPosEx(id, 263.8704, 77.0021, 1001.0391);
-		SendMsg(id, COLOR_SERVER, ">> {fffff}%s te-a arestat pentru %d minute.", GetName(playerid), time);
-		if(CP[id] > 0) DisablePlayerCheckpoint(id), CP[id] = 0;
-		pUpdateInt(id, "Jailed", 1);
-		pUpdateInt(id, "WantedLevel", 0);
-		if(PlayerCuffed2[id]) PlayerCuffed2[id] = false, SetPlayerSpecialAction(id, SPECIAL_ACTION_NONE), RemovePlayerAttachedObject(id, 1);
-		SetPlayerVirtualWorld(id, 1);
-		va_SendClientMessageToAll(COLOR_SERVER, "Jail >> {ffffff}%s l-a arestat pe %s pentru %d minute.", GetName(playerid), GetName(id), time);
-		PlayerInfo[id][pJailed] = 1;
-		PlayerInfo[id][pWantedLevel] = 0;
-		WantedPoints[id] = 0;
-		FreezePlayer(id, true);
-		defer UnfreezeTimer(id, PlayerInfo[id][pSession]);
+		DisablePlayerCheckpoint(id);
+		CP[id] = 0;
 	}
+
+	if (PlayerCuffed2[id])
+	{
+		PlayerCuffed2[id] = false;
+		SetPlayerSpecialAction(id, SPECIAL_ACTION_NONE);
+		RemovePlayerAttachedObject(id, 1);
+	}
+
+	FreezePlayer(id, true);
+	defer UnfreezeTimer(id, PlayerInfo[id][pSession]);
+
+	SendMsg(id, COLOR_SERVER, ">> {ffffff}%s te-a arestat pentru %d minute.", copName, time);
+	va_SendClientMessageToAll(COLOR_SERVER, "Jail >> {ffffff}%s l-a arestat pe %s pentru %d minute.", copName, targetName, time);
 	return true;
 }
+
 CMD:slapveh(playerid, params[]){
 	if(!PlayerInfo[playerid][pAdmin]) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
 	new Float: x, Float: y, Float: z, id;
@@ -22321,24 +22508,25 @@ CMD:eject(playerid, params[]){
 	Info(id, "Ai fost dat afara din vehicul de %s.", GetName(playerid)); RemovePlayerFromVehicle(id);
 	return true;
 }
-CMD:freeze(playerid, params[]){
-	if(!PlayerInfo[playerid][pAdmin]) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
-	new id;
-	if(sscanf(params, "u", id)) return Info(playerid, "/freeze [name/playerid]");
-	if(id == INVALID_PLAYER_ID) return Info(playerid, "ID-ul este invalid.");
-	FreezePlayer(id, true);
-	SendAdmins(COLOR_RED, "Admin >> {ffffff}%s l-a inghetat pe %s.", 1, GetName(playerid), GetName(id));
+
+
+//de testat
+CMD:freeze(playerid, params[])
+{
+	if (!PlayerInfo[playerid][pAdmin]) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
+
+	extract params -> new player:id, turn; else return Info(playerid, "/freeze [id] [0 - 1]");
+	if (id == INVALID_PLAYER_ID || !IsPlayerConnected(id)) return Info(playerid, "ID-ul este invalid.");
+
+	new adminName[MAX_PLAYER_NAME], targetName[MAX_PLAYER_NAME];
+	GetPlayerName(playerid, adminName, sizeof adminName);
+	GetPlayerName(id, targetName, sizeof targetName);
+
+	FreezePlayer(id, bool:turn);
+	SendAdmins(COLOR_RED, turn ? "Admin >> {ffffff}%s l-a inghetat pe %s." : "Admin >> {ffffff}%s l-a dezghetat pe %s.", 1, adminName, targetName);
 	return true;
 }
-CMD:unfreeze(playerid, params[]){
-	if(!PlayerInfo[playerid][pAdmin]) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
-	new id;
-	if(sscanf(params, "u", id)) return Info(playerid, "/unfreeze [name/playerid]");
-	if(id == INVALID_PLAYER_ID) return Info(playerid, "ID-ul este invalid.");
-	FreezePlayer(id, false);
-	SendAdmins(COLOR_RED, "Admin >> {ffffff}%s l-a dezghetat pe %s.", 1, GetName(playerid), GetName(id));
-	return true;
-}
+
 CMD:getveh(playerid, params[]){
 	if(!PlayerInfo[playerid][pAdmin]) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
 	new plo,virtuall = GetPlayerVirtualWorld(playerid),interiorr = GetPlayerInterior(playerid),Float:plocx,Float:plocy,Float:plocz; 
@@ -22352,107 +22540,140 @@ CMD:getveh(playerid, params[]){
 	SendAdmins(COLOR_RED, "Admin >> {ffffff}%s a teleportat vehiculul %d la el.", 1, GetName(playerid), plo);
 	return true;
 }
-CMD:fill(playerid){
+
+CMD:fill(playerid)
+{
+	if (GetPlayerState(playerid) != PLAYER_STATE_DRIVER) return true;
+
 	new vid = GetPlayerVehicleID(playerid);
-	if(VehicleEngine[vid]) return Info(playerid, "Opreste motorul vehiculului pentru a-l putea alimenta.");
-	if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER){
-		if(NearbyGasStation(playerid)){
-			if(!IsPlayerInAnyVehicle(playerid)) return true;
-			new VID = GetPlayerVehicleID(playerid), FillUp = (100 - Gas[VID]) * BizzInfo[NearbyGasStation(playerid)][bEntranceCost];
-			if(GetPlayerCash(playerid) <= FillUp) return Info(playerid, "Nu ai $%s.", FormatNumber(FillUp));
-			Info(playerid, "Ai platit $%s pentru a face plinul la vehicul.", FormatNumber(FillUp));
-			Gas[VID] = 100;
-			if(OwnableVehicle(VID)){
-				foreach(new i : Player){
-					for(new v; v < MAX_PERSONAL_VEHICLES; v++){
-						if(PlayerInfo[i][pVehID][v] == VID && GetPlayerState(playerid) == PLAYER_STATE_DRIVER){
-							PlayerInfo[i][pVehGas][v] = Gas[VID];
-							cUpdate(i, v, pVehGas);
-							break;
-						}
+	if (!vid || vid == INVALID_VEHICLE_ID) return true;
+	if (VehicleEngine[vid]) return Info(playerid, "Opreste motorul vehiculului pentru a-l putea alimenta.");
+
+	new bizzid = NearbyGasStation(playerid);
+	if (bizzid)
+	{
+		new fillUp = (100 - Gas[vid]) * BizzInfo[bizzid][bEntranceCost];
+		if (GetPlayerCash(playerid) < fillUp) return Info(playerid, "Nu ai $%s.", FormatNumber(fillUp));
+
+		Gas[vid] = 100;
+		GivePlayerCash(playerid, -fillUp);
+		BizzInfo[bizzid][bTill] += fillUp;
+		Query_Mysql("UPDATE `bizz` SET `Till` = '%d' WHERE `ID` = '%d'", BizzInfo[bizzid][bTill], bizzid);
+		Info(playerid, "Ai platit $%s pentru a face plinul la vehicul.", FormatNumber(fillUp));
+
+		if (OwnableVehicle(vid))
+		{
+			foreach (new i : Player)
+			{
+				for (new v = 0; v < MAX_PERSONAL_VEHICLES; v++)
+				{
+					if (PlayerInfo[i][pVehID][v] == vid)
+					{
+						PlayerInfo[i][pVehGas][v] = 100;
+						cUpdate(i, v, pVehGas);
+						return true;
 					}
 				}
 			}
-			GivePlayerCash(playerid, -FillUp);
-			BizzInfo[NearbyGasStation(playerid)][bTill] += FillUp;
-			Query_Mysql("UPDATE `bizz` SET `Till` = '%d' WHERE `ID` = '%d'", BizzInfo[NearbyGasStation(playerid)][bTill], NearbyGasStation(playerid));
-		} 
-		else {
-			if(!PlayerInfo[playerid][pGasCan]) return Info(playerid, "Nu ai o canistra.");
-			if(PlayerInfo[playerid][pFuel] < 1) return Info(playerid, "Canistra ta este goala.");
-			if(Gas[vid] > 80) return Info(playerid, "Ai suficient combustibil.");
-			Info(playerid, "Ti-ai alimentat vehiculul cu +20 combustibil.");
-			Gas[vid] += 20; 
-			PlayerInfo[playerid][pFuel] = 0; 
-			pUpdateInt(playerid, "Fuel", 0);
 		}
+		return true;
 	}
+
+	if (!PlayerInfo[playerid][pGasCan]) return Info(playerid, "Nu ai o canistra.");
+	if (PlayerInfo[playerid][pFuel] < 1) return Info(playerid, "Canistra ta este goala.");
+	if (Gas[vid] > 80) return Info(playerid, "Ai suficient combustibil.");
+
+	Gas[vid] += 20;
+	PlayerInfo[playerid][pFuel] = 0;
+	pUpdateInt(playerid, "Fuel", 0);
+	Info(playerid, "Ti-ai alimentat vehiculul cu +20 combustibil.");
 	return true;
 }
-CMD:fillgascan(playerid){
-	if(!PlayerInfo[playerid][pGasCan]) return Info(playerid, "Nu ai o canistra.");
-	if(PlayerInfo[playerid][pFuel] >= 20) return Info(playerid, "Deja ai canistra plina.");
-	if(!NearbyGasStation(playerid)) return Info(playerid, "Nu esti la o Benzinarie.");
-	new price = 20 * BizzInfo[NearbyGasStation(playerid)][bEntranceCost];
-	if(GetPlayerCash(playerid) < price) return Info(playerid, "Nu ai $%s", FormatNumber(price));
-	Info(playerid, "Ai platit $%s pentru a umple canistra cu benzina.", FormatNumber(price));
-	GivePlayerCash(playerid, -price);
+
+CMD:fillgascan(playerid)
+{
+	if (!PlayerInfo[playerid][pGasCan]) return Info(playerid, "Nu ai o canistra.");
+	if (PlayerInfo[playerid][pFuel] >= 20) return Info(playerid, "Deja ai canistra plina.");
+
+	new bizzid = NearbyGasStation(playerid);
+	if (!bizzid) return Info(playerid, "Nu esti la o Benzinarie.");
+
+	new price = 20 * BizzInfo[bizzid][bEntranceCost];
+	if (GetPlayerCash(playerid) < price) return Info(playerid, "Nu ai $%s", FormatNumber(price));
+
 	PlayerInfo[playerid][pFuel] = 20;
 	pUpdateInt(playerid, "Fuel", 20);
-	BizzInfo[NearbyGasStation(playerid)][bTill] += price; 
-	Query_Mysql("UPDATE `bizz` SET `Till` = '%d' WHERE `ID` = '%d'", BizzInfo[NearbyGasStation(playerid)][bTill], NearbyGasStation(playerid));
-	return true;
-}	
-CMD:sellmaterials(playerid, params[]){
-	if(PlayerInfo[playerid][pJob] != 5) return Info(playerid, "You are not an arms dealer.");
-	new id,mats,price;
-	if(sscanf(params, "uii",id,mats,price)) return Info(playerid, "/sellmaterials [name/playerid] [materials] [price]");
-	if(id == INVALID_PLAYER_ID) return Info(playerid, "Acel player nu este conectat.");
-	if(playerid == id) return Info(playerid, "You can not sell materials to yourself.");
-	if(mats < 1 || mats > 500000) return Info(playerid, "Mats ammount can't be lower than 1, or above 500, 000.");
-	if(mats > PlayerInfo[playerid][pMats]) return Info(playerid, "You don't have so many materials to sell.");
-	if(price < 1 || price > 5000000) return Info(playerid, "Price can't be lower than $1, or above $5, 000, 000.");
-	if(GetDistanceBetweenPlayers(playerid, id) > 10) return Info(playerid, "Trebuie sa fi langa acel jucator.");
-	Info(playerid, "You offered %s, %d materials for $%s.",GetName(id),mats,FormatNumber(price));
-	Info(id, "%s offered you %d materials for $%s, type /accept materials %d to accept the offer.",GetName(playerid),mats,FormatNumber(price),playerid);
-	MatsOffer[id] = playerid;
-	MatsPrice[id] = price;
-	MatsAmmo[id] = mats;
+	GivePlayerCash(playerid, -price);
+
+	BizzInfo[bizzid][bTill] += price;
+	Query_Mysql("UPDATE `bizz` SET `Till` = '%d' WHERE `ID` = '%d'", BizzInfo[bizzid][bTill], bizzid);
+
+	Info(playerid, "Ai platit $%s pentru a umple canistra cu benzina.", FormatNumber(price));
 	return true;
 }
+
+CMD:sellmaterials(playerid, params[])
+{
+	if (PlayerInfo[playerid][pJob] != 5) return Info(playerid, "Nu esti un dealer de arme!");
+
+	extract params -> new player:id, mats, price; else return Info(playerid, "/sellmaterials [id] [mats] [price]");
+	if (id == INVALID_PLAYER_ID || !IsPlayerConnected(id)) return Info(playerid, "Acel player nu este conectat.");
+	if (playerid == id) return Info(playerid, "Nu poti folosi aceasta comanda asupra ta!");
+	if (!(1 <= mats <= 500000)) return Info(playerid, "Suma de materiale invalida (1 - 500,000).");
+	if (mats > PlayerInfo[playerid][pMats]) return Info(playerid, "Nu ai suficiente materiale pentru a le vinde.");
+	if (!(1 <= price <= 5000000)) return Info(playerid, "Pretul trebuie sa fie intre (1 - 5,000,000).");
+	if (GetDistanceBetweenPlayers(playerid, id) > 10.0) return Info(playerid, "Trebuie sa fii langa acel jucator.");
+
+	new sellerName[MAX_PLAYER_NAME], buyerName[MAX_PLAYER_NAME], priceFmt[20];
+	GetPlayerName(playerid, sellerName, sizeof sellerName);
+	GetPlayerName(id, buyerName, sizeof buyerName);
+	format(priceFmt, sizeof priceFmt, "%s", FormatNumber(price));
+
+	MatsOffer[id] = playerid; MatsPrice[id] = price; MatsAmmo[id] = mats;
+
+	Info(playerid, "Ai oferit %s, %d materiale pentru $%s.", buyerName, mats, priceFmt);
+	Info(id, "%s ti-a oferit %d materiale pentru $%s, tasteza /accept materials %d pentru a accepta oferta.", sellerName, mats, priceFmt, playerid);
+	return true;
+}
+
 CMD:sellgun(playerid, params[]){
-	if(PlayerInfo[playerid][pJob] != 5) return Info(playerid, "You are not an arms dealer.");
-	if(Iter_Contains(InPaint, playerid)) return SendMsg(playerid, COLOR_SERVER, "Sellgun >> {ffffff}Nu poti folosi aceasta comanda in Paint.");
-	new gun[16], weapon, ammo, price, price2, id;
-	if(sscanf(params, "us[16]d", id, gun, price2)){
+	if(PlayerInfo[playerid][pJob] != 5) return Info(playerid, "Nu esti un dealer de arme!");
+	if(Iter_Contains(InPaint, playerid)) return SendMsg(playerid, COLOR_SERVER, "Nu poti folosi aceasta comanda in Paint.");
+
+	extract params -> new player:id, string:gun[16], price2; else {
 		Info(playerid, "/sellgun [name/playerid] [gun name] [price]");
 		Info(playerid, "Arme: SDPistol(100) Deagle(120)");
-		Info(playerid, "Arme: MP5(200) Combat(200) Tec-9(200)");
+		Info(playerid, "Arme: MP5(200) Combat(200) Tec(200)");
 		Info(playerid, "Arme: AK47(150) M4(150) Rifle(175)");
 		return true;
 	}
+
 	if(id == INVALID_PLAYER_ID) return Info(playerid, "Acel player nu este conectat.");
 	if(playerid == id) return Info(playerid, "Nu iti poti vinde singur arme.");
 	if(PlayerInfo[id][pJailed]) return Info(playerid, "Acel jucator este in inchisoare.");
 	if(!PlayerInfo[id][pGunLic]) return Info(playerid, "Acel jucator nu are licenta de arme.");
 	if(price2 < 1 || price2 > 100000) return Info(playerid, "Price must be between $1 and $100, 000.");
 	if(GetDistanceBetweenPlayers(playerid, id) > 10) return Info(playerid, "Trebuie sa fi langa acel jucator.");
-	if(strmatch(gun,"sdpistol")) weapon = 23, price = 100, ammo = 100;
-	else if(strmatch(gun,"deagle")) weapon = 24, price = 120, ammo = 100;
-	else if(strmatch(gun,"mp5")) weapon = 29, price = 200, ammo = 150;
-	else if(strmatch(gun,"combat")) weapon = 27, price = 200, ammo = 50;
-	else if(strmatch(gun,"ak47")) weapon = 30, price = 150, ammo = 250;
-	else if(strmatch(gun,"m4")) weapon = 31, price = 150, ammo = 250;
-	else if(strmatch(gun,"rifle")) weapon = 33, price = 175, ammo = 25;
-	else if(strmatch(gun,"tec-9")) weapon = 32, price = 200, ammo = 400;
-	else return Info(playerid, "Invalid weapon name.");
+
+	new weapon, price, ammo;
+	switch(YHash(gun)){
+		case _H<sdpistol>: weapon = 23, price = 100, ammo = 100;
+		case _H<deagle>: weapon = 24, price = 120, ammo = 100;
+		case _H<mp5>: weapon = 29, price = 200, ammo = 150;
+		case _H<combat>: weapon = 27, price = 200, ammo = 50;
+		case _H<ak47>: weapon = 30, price = 150, ammo = 250;
+		case _H<m4>: weapon = 31, price = 150, ammo = 250;
+		case _H<rifle>: weapon = 33, price = 175, ammo = 25;
+		case _H<tec>: weapon = 32, price = 200, ammo = 400;
+		default: return Info(playerid, "Numele acestei arme este invalid!");
+	}
+
 	if(PlayerInfo[playerid][pMats] < price) return Info(playerid, "Ai nevoie de %d materiale.", price);
-	if(GetPlayerCash(id) < price2) return Info(playerid, "This player don't have money needed.");
-	SellgunOffer[id] = playerid;
-	SellgunPrice[id] = price2;
-	SellgunMats[id] = price;
-	SellgunAmmo[id] = ammo;
-	SellgunID[id] = weapon;
+	if(GetPlayerCash(id) < price2) return Info(playerid, "Acel jucator nu are suficienti bani.");
+
+	SellgunOffer[id] = playerid; SellgunPrice[id] = price2;
+	SellgunMats[id] = price; SellgunAmmo[id] = ammo; SellgunID[id] = weapon;
+
 	Info(playerid, "I-ai oferit lui %s un %s pentru $%s.", GetName(id), GunNames[weapon], FormatNumber(price2));
 	Info(id, "%s ti-a oferit un %s pentru $%s, /accept gun %d pentru a accepta.", GetName(playerid), GunNames[weapon], FormatNumber(price2), playerid);
 	return true;
@@ -22535,38 +22756,7 @@ CMD:unrentroom(playerid){
 	Info(playerid, "Ai renuntat la chirie.");
 	return true;
 }
-CMD:up(playerid){
-	if(!PlayerInfo[playerid][pAdmin]) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
-	new Float:slx, Float:sly, Float:slz;
-	GetPlayerPos(playerid, slx, sly, slz);
-	SetPlayerPosEx(playerid, slx, sly, slz+5.0);
-	Info(playerid, "Pozitia ta a fost schimbata.");
-	return true;
-}
-CMD:down(playerid){
-	if(!PlayerInfo[playerid][pAdmin]) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
-	new Float:slx, Float:sly, Float:slz;
-	GetPlayerPos(playerid, slx, sly, slz);
-	SetPlayerPosEx(playerid, slx, sly, slz-3.0);
-	Info(playerid, "Pozitia ta a fost schimbata.");
-	return true;
-}
-CMD:ff(playerid){
-	if(!PlayerInfo[playerid][pAdmin]) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
-	new Float:slx, Float:sly, Float:slz;
-	GetPlayerPos(playerid, slx, sly, slz);
-	SetPlayerPosEx(playerid, slx+6.0, sly+6.0, slz);
-	Info(playerid, "Pozitia ta a fost schimbata.");
-	return true;
-}
-CMD:bb(playerid){
-	if(!PlayerInfo[playerid][pAdmin]) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
-	new Float:slx, Float:sly, Float:slz;
-	GetPlayerPos(playerid, slx, sly, slz);
-	SetPlayerPosEx(playerid, slx-6.0, sly-6.0, slz);
-	Info(playerid, "Pozitia ta a fost schimbata.");
-	return true;
-}
+
 /*CMD:getdrugs(playerid, params[])
 {
 	new
@@ -22815,36 +23005,43 @@ CMD:stopq(playerid){
 	Info(playerid, "Ai dezactivat intrebarile.");
 	return true;
 }
-CMD:question(playerid, params[]){
-	new message[128];
-	if(sscanf(params, "s[128]",message)) return Info(playerid, "/question [message]");
-	if(LiveQuestionOn == 0) return Info(playerid, "Public questions are disabled.");
-	if(strcmp(LiveQuestion[playerid], "NULL", true)) return Info(playerid, "You can use this command once per 5 minutes.");
-	gString[0] = (EOS);
-	format(gString, 144, "Q from %s (%d): %s", GetName(playerid),playerid, message);
-	foreach(new i : FactionMembers[4])
-	{
-		if(TalkingLive[i])
-		{
-			SendMsg(i, 0xFFFF00AA, gString);
-		}
+CMD:question(playerid, params[])
+{
+	if (!LiveQuestionOn) return Info(playerid, "Intrebarile publice nu sunt activate!");
+	if (YHash(LiveQuestion[playerid], false) != _H<NULL>) return Info(playerid, "Poti folosi aceasta comanda odata la 5 minute!");
+
+	extract params -> new string:message[128]; else return Info(playerid, "/question [message]");
+
+	new name[MAX_PLAYER_NAME];
+	GetPlayerName(playerid, name, sizeof name);
+
+	format(gString, sizeof gString, "Q from %s (%d): %s", name, playerid, message);
+	foreach (new i : FactionMembers[4]) {
+		if (TalkingLive[i]) SendMsg(i, 0xFFFF00AA, gString);
 	}
-	format(gString, 144, "Intrebarea '%s' a fost trimisa reporterilor.",message);
-	SendMsg(playerid, 0xFFFF00AA, gString);
-	format(LiveQuestion[playerid], 128, message);
+
+	SendMsg(playerid, 0xFFFF00AA, "Intrebarea '%s' a fost trimisa reporterilor.", message);
+	strcopy(LiveQuestion[playerid], message, 128);
 	return true;
 }
-CMD:aq(playerid, params[]){
-	if(PlayerInfo[playerid][pMember] != 4) return Info(playerid, "Nu te afli in Reporters.");
-	if(TalkingLive[playerid] != true) return Info(playerid, "Nu esti live.");
-	new id;
-	if(sscanf(params, "u", id)) return Info(playerid, "/aq [name/playerid]");
-	if(!IsPlayerConnected(id)) return Info(playerid, "Jucatorul nu este conectat.");
-	if(!strcmp(LiveQuestion[id], "NULL", true)) return Info(playerid, "This player don't have a question.");
-	va_SendClientMessageToAll(0x8BBA2EAA, "Intrebare de la %s: %s", GetName(id), LiveQuestion[id]);
-	format(LiveQuestion[id], 128, "NULL");
+
+CMD:aq(playerid, params[])
+{
+	if (PlayerInfo[playerid][pMember] != 4) return Info(playerid, "Nu te afli in factiunea Reporters.");
+	if (!TalkingLive[playerid]) return Info(playerid, "Nu esti intr-un live.");
+
+	extract params -> new player:id; else return Info(playerid, "/aq [name/playerid]");
+	if (id == INVALID_PLAYER_ID || !IsPlayerConnected(id)) return Info(playerid, "Jucatorul nu este conectat.");
+	if (YHash(LiveQuestion[id], false) == _H<NULL>) return Info(playerid, "This player don't have a question.");
+
+	new targetName[MAX_PLAYER_NAME];
+	GetPlayerName(id, targetName, sizeof targetName);
+
+	va_SendClientMessageToAll(0x8BBA2EAA, "Intrebare de la %s: %s", targetName, LiveQuestion[id]);
+	strcopy(LiveQuestion[id], "NULL", 128);
 	return true;
-}	
+}
+
 CMD:frisk(playerid, params[]){
 	if(!IsACop(playerid)) return Info(playerid, "Nu esti politist.");
 	new id;
@@ -22941,18 +23138,18 @@ public OnPlayerCommandReceived(playerid, cmd[], params[], flags){
 		SendMsg(playerid, COLOR_SERVER, "Tutorial >> {ffffff}Nu poti folosi aceasta comanda in Tutorial.");
 		return false;
 	}
-	printf("%s[%d] a folosit comanda /%s %s", GetName(playerid), playerid, cmd, params);
 	return true;
 }
+
 public OnPlayerCommandPerformed(playerid, cmd[], params[], result, flags){
-	printf("%s[%d] a primit raspunsul comenzii /%s %s, rezultat: %d", GetName(playerid), playerid, cmd, params, result);
 	if(result == -1)
 	{
-		Info(playerid, "Comanda nu exista, foloseste /help sau intreaba pe /n!");
+		Info(playerid, "Aceasta comanda nu exista, foloseste /help sau intreaba pe /n!");
 		return false;
 	}
 	return true;
 }
+
 function SendNearbyText(playerid, color, const text[], va_args<>)
 {
 	gString[0] = (EOS);
@@ -28584,19 +28781,29 @@ CMD:changepass(playerid){
 	SPD(playerid, DIALOG_NEWPASS,DIALOG_STYLE_INPUT, "Change password:","Type in box your new password:","Done","Close");
 	return true;
 }
-CMD:cduty(playerid){
-	if(!PlayerInfo[playerid][pClan]) return Info(playerid, "Nu esti intr-un clan.");
-	if(OnDuty[playerid]) return Info(playerid, "Esti la datoria factiunii.");
-	if(!strcmp(GetWeekDay(), "Sambata", true) || !strcmp(GetWeekDay(), "Duminica", true)) return Info(playerid, "Poti folosi aceasta comanda doar de Luni pana Vineri.");
-	new hour, minn, sec;
-	gettime(hour, minn, sec);
-	switch(ClanDuty[playerid]){
-		case 0: SendToClan(PlayerInfo[playerid][pClan], COLOR_SERVER, "Clan >> {%s}%s este acum la datorie.", ClanInfo[PlayerInfo[playerid][pClan]][clanColor], GetName(playerid));
-		case 1: SendToClan(PlayerInfo[playerid][pClan], COLOR_SERVER, "Clan >> {%s}%s nu mai este acum la datorie.", ClanInfo[PlayerInfo[playerid][pClan]][clanColor], GetName(playerid));
+
+CMD:cduty(playerid)
+{
+	new clan = PlayerInfo[playerid][pClan];
+	if (!clan) return Info(playerid, "Nu esti intr-un clan.");
+	if (OnDuty[playerid]) return Info(playerid, "Esti la datoria factiunii.");
+
+	switch (YHash(GetWeekDay(), false)) {
+		case _H<Sambata>, _H<Duminica>: return Info(playerid, "Poti folosi aceasta comanda doar de Luni pana Vineri.");
 	}
+
+	new playerName[MAX_PLAYER_NAME];
+	GetPlayerName(playerid, playerName, sizeof playerName);
+
 	ClanDuty[playerid] = !ClanDuty[playerid];
+	if (ClanDuty[playerid])
+		SendToClan(clan, COLOR_SERVER, "Clan >> {%s}%s este acum la datorie.", ClanInfo[clan][clanColor], playerName);
+	else
+		SendToClan(clan, COLOR_SERVER, "Clan >> {%s}%s nu mai este acum la datorie.", ClanInfo[clan][clanColor], playerName);
+
 	return true;
 }
+
 new Timer:spraytimer[20];
 timer spraytimerr[240000](zone){
 	if(ClanZoneInfo[zone][clanZoneAttacked] == 0) return true;
@@ -28605,63 +28812,94 @@ timer spraytimerr[240000](zone){
 	ClanZoneInfo[zone][clanZoneAttacked] = 0; ClanZoneInfo[zone][clanZoneProcent] = 0;
 	return true;
 }	
-CMD:spray(playerid){
-	if(!PlayerInfo[playerid][pClan]) return Info(playerid, "Nu esti intr-un clan.");
-	if(GetPlayerVirtualWorld(playerid) || GetPlayerInterior(playerid)) return Info(playerid, "Nu poti face asta dintr-o lume virtuala sau dintr-un interior.");
-	if(IsPlayerInAnyVehicle(playerid)) return Info(playerid, "Trebuie sa te dai jos din vehicul.");
-	new zone = InClanTurf[playerid], zoneclan, clan = PlayerInfo[playerid][pClan];
-	if(zone == 0 || !IsPlayerInRangeOfPoint(playerid, 5, ClanZoneInfo[zone][clanZoneObjX], ClanZoneInfo[zone][clanZoneObjY], ClanZoneInfo[zone][clanZoneObjZ])) return Info(playerid, "Nu esti intr-o zona de clan.");
-	if(!strcmp(GetWeekDay(), "Sambata", true) || !strcmp(GetWeekDay(), "Duminica", true)) return Info(playerid, "Poti folosi aceasta comanda doar de Luni pana Vineri.");
-	new hour, minute, second; gettime(hour, minute, second);
-	if(hour != 18 && hour != 19) return Info(playerid, "Poti face spray doar intre orele 18:00 - 20:00.");
-	if(!ClanDuty[playerid]) return Info(playerid, "Nu esti la datoria clanului.");
-	if(OnDuty[playerid]) return Info(playerid, "Nu poti folosi aceasta comanda deoarece esti duty.");
-	if(ClanZoneInfo[zone][clanZoneClan] == PlayerInfo[playerid][pClan]) return Info(playerid, "Aceasta zona este deja detinuta de clanul tau.");
-	if(ClanZoneInfo[zone][clanZoneAttacked] && ClanZoneInfo[zone][clanZoneAttacked] != PlayerInfo[playerid][pClan]) return Info(playerid, "Aceasta zona este deja atacata.");
-	if(ClanZoneInfo[zone][clanZoneDeelay]) return Info(playerid, "Trebuie sa astepti inca %d secunde.", ClanZoneInfo[zone][clanZoneDeelay]);
-	zoneclan = ClanZoneInfo[zone][clanZoneClan];
-	if(ClanZoneInfo[zone][clanZoneClan] && !ClanZoneInfo[zone][clanZoneAttacked] && !ClanZoneInfo[zone][clanZoneProcent]){
-		SendToClan(zoneclan, COLOR_SERVER, "Clan >> {%s}%s din clanul %s ataca teritoriul %d detinut de clanul tau.", ClanInfo[zoneclan][clanColor], GetName(playerid), ClanInfo[clan][clanName], zone);
-		SendToClan(clan, COLOR_SERVER, "Clan >> {%s}%s din clanul tau ataca teritoriul %d detinut de %s.", ClanInfo[clan][clanColor], GetName(playerid), zone, ClanInfo[zoneclan][clanName]);
-	} if(!ClanZoneInfo[zone][clanZoneAttacked] && !ClanZoneInfo[zone][clanZoneProcent]){
-		ClanZoneInfo[zone][clanZoneProcent] = 100; 
-		ClanZoneInfo[zone][clanZoneAttacked] = PlayerInfo[playerid][pClan];
-		spraytimer[zone] = defer spraytimerr(zone);
-	} if(gettime() < GetPVarInt(playerid, "sprayDeelay")) return Info(playerid, "Asteapta cateva secunde.");
-	SetPVarInt(playerid, "sprayDeelay", gettime() + 5); OnePlayAnim(playerid,"SPRAYCAN","spraycan_full", 4.0, 0, 0, 0, 0, 0);
-	ClanZoneInfo[zone][clanZoneProcent] -= 5; 
-	if(ClanZoneInfo[zone][clanZoneProcent] > 0){
-		Info(playerid, "{%s}Continua sa dai cu spray-ul, mai ai %d%.", ClanInfo[clan][clanColor], ClanZoneInfo[zone][clanZoneProcent]);
-	} else {
-		new bani = 70000 + random(50000);
-		if(ClanInfo[clan][clanSafe] < 999_999_999)
-		{
-			ClanInfo[clan][clanSafe] += bani;
+
+CMD:spray(playerid)
+{
+	new clan = PlayerInfo[playerid][pClan];
+	if (!clan) return Info(playerid, "Nu esti intr-un clan.");
+	if (GetPlayerVirtualWorld(playerid) || GetPlayerInterior(playerid)) return Info(playerid, "Nu poti face asta dintr-o lume virtuala sau dintr-un interior.");
+	if (IsPlayerInAnyVehicle(playerid)) return Info(playerid, "Trebuie sa te dai jos din vehicul.");
+
+	new zone = InClanTurf[playerid];
+	if (zone == 0 || !IsPlayerInRangeOfPoint(playerid, 5.0, ClanZoneInfo[zone][clanZoneObjX], ClanZoneInfo[zone][clanZoneObjY], ClanZoneInfo[zone][clanZoneObjZ]))
+		return Info(playerid, "Nu esti intr-o zona de clan.");
+
+	switch (YHash(GetWeekDay(), false)) {
+		case _H<Sambata>, _H<Duminica>: return Info(playerid, "Poti folosi aceasta comanda doar de Luni pana Vineri.");
+	}
+
+	new hour, minute, second;
+	gettime(hour, minute, second);
+	if (hour != 18 && hour != 19) return Info(playerid, "Poti face spray doar intre orele 18:00 - 20:00.");
+	if (!ClanDuty[playerid]) return Info(playerid, "Nu esti la datoria clanului.");
+	if (OnDuty[playerid]) return Info(playerid, "Nu poti folosi aceasta comanda deoarece esti duty.");
+
+	new zoneclan = ClanZoneInfo[zone][clanZoneClan];
+	new attacked = ClanZoneInfo[zone][clanZoneAttacked];
+	new procent = ClanZoneInfo[zone][clanZoneProcent];
+
+	if (zoneclan == clan) return Info(playerid, "Aceasta zona este deja detinuta de clanul tau.");
+	if (attacked && attacked != clan) return Info(playerid, "Aceasta zona este deja atacata.");
+	if (ClanZoneInfo[zone][clanZoneDeelay]) return Info(playerid, "Trebuie sa astepti inca %d secunde.", ClanZoneInfo[zone][clanZoneDeelay]);
+
+	new now = gettime();
+	if (now < GetPVarInt(playerid, "sprayDeelay")) return Info(playerid, "Asteapta cateva secunde.");
+
+	new playerName[MAX_PLAYER_NAME];
+	GetPlayerName(playerid, playerName, sizeof playerName);
+
+	if (!attacked && !procent) {
+		if (zoneclan) {
+			SendToClan(zoneclan, COLOR_SERVER, "Clan >> {%s}%s din clanul %s ataca teritoriul %d detinut de clanul tau.", ClanInfo[zoneclan][clanColor], playerName, ClanInfo[clan][clanName], zone);
+			SendToClan(clan, COLOR_SERVER, "Clan >> {%s}%s din clanul tau ataca teritoriul %d detinut de %s.", ClanInfo[clan][clanColor], playerName, zone, ClanInfo[zoneclan][clanName]);
 		}
-		ClanInfo[clan][clanPoints] ++;
+		procent = 100;
+		ClanZoneInfo[zone][clanZoneAttacked] = clan;
+		spraytimer[zone] = defer spraytimerr(zone);
+	}
+
+	SetPVarInt(playerid, "sprayDeelay", now + 5);
+	OnePlayAnim(playerid, "SPRAYCAN", "spraycan_full", 4.0, 0, 0, 0, 0, 0);
+
+	procent -= 5;
+	if (procent > 0) {
+		ClanZoneInfo[zone][clanZoneProcent] = procent;
+		Info(playerid, "{%s}Continua sa dai cu spray-ul, mai ai %d%.", ClanInfo[clan][clanColor], procent);
+	}
+	else {
+		new bani = 70_000 + random(50_000);
+		if (ClanInfo[clan][clanSafe] < 999_999_999) ClanInfo[clan][clanSafe] += bani;
+		ClanInfo[clan][clanPoints]++;
 		SetPlayerAmmo(playerid, 9, 0);
-		new string[50];
-		format(string, 50, "%s", ClanInfo[ClanZoneInfo[zone][clanZoneClan]][clanName]);
-		SendToClan(clan, COLOR_SERVER, "Clan >> {%s}%s a castigat turful %d, detinut de %s si a castigat $%s.", ClanInfo[clan][clanColor], GetName(playerid), zone, (!ClanZoneInfo[zone][clanZoneClan]) ? ("Nimeni") : (string), FormatNumber(bani));
+
+		new oldOwnerName[32];
+		if (zoneclan) strcopy(oldOwnerName, ClanInfo[zoneclan][clanName], sizeof oldOwnerName);
+		else oldOwnerName = "Nimeni";
+
+		SendToClan(clan, COLOR_SERVER, "Clan >> {%s}%s a castigat turful %d, detinut de %s si a castigat $%s.", ClanInfo[clan][clanColor], playerName, zone, oldOwnerName, FormatNumber(bani));
 		Info(playerid, "{%s}Ai sprayat peretele cu succes.", ClanInfo[clan][clanColor]);
-		Query_Mysql("UPDATE `clanzones` SET `zoneClan` = '%d' WHERE `zoneID` = '%d'", clan, zone);
-		Query_Mysql("UPDATE `clans` SET `clanSafe` = '%d', `clanPoints` = '%d' WHERE `clanID` = '%d'", ClanInfo[clan][clanSafe], ClanInfo[clan][clanPoints], ClanInfo[clan][clanID]);
+
 		ClanZoneInfo[zone][clanZoneAttacked] = 0;
 		ClanZoneInfo[zone][clanZoneProcent] = 0;
 		ClanZoneInfo[zone][clanZoneClan] = clan;
 		ClanZoneInfo[zone][clanZoneDeelay] = 600;
 		Iter_Add(ClanZonesWithDeelay, zone);
 		stop spraytimer[zone];
-		format(string, 50, "%s", ClanInfo[ClanZoneInfo[zone][clanZoneClan]][clanName]);
-		gString[0] = (EOS); format(gString, 128, "Clan Zone %d\nProprietar: %s", ClanZoneInfo[zone][clanZoneID], (!ClanZoneInfo[zone][clanZoneClan]) ? ("Nimeni") : (string));
+
+		Query_Mysql("UPDATE `clanzones` SET `zoneClan` = '%d' WHERE `zoneID` = '%d'", clan, zone);
+		Query_Mysql("UPDATE `clans` SET `clanSafe` = '%d', `clanPoints` = '%d' WHERE `clanID` = '%d'", ClanInfo[clan][clanSafe], ClanInfo[clan][clanPoints], ClanInfo[clan][clanID]);
+
+		format(gString, sizeof gString, "Clan Zone %d\nProprietar: %s", ClanZoneInfo[zone][clanZoneID], ClanInfo[clan][clanName]);
 		UpdateDynamic3DTextLabelText(ClanZoneInfo[zone][clanZoneLabel], -1, gString);
-		if(zoneclan)
-		{
-			SendToClan(zoneclan, COLOR_SERVER, "Clan >> {%s}%s din clanul %s a castigat turful %d, detinut de clanul tau.", ClanInfo[zoneclan][clanColor], GetName(playerid), ClanInfo[clan][clanName], zone);
+
+		if (zoneclan) {
+			SendToClan(zoneclan, COLOR_SERVER, "Clan >> {%s}%s din clanul %s a castigat turful %d, detinut de clanul tau.", ClanInfo[zoneclan][clanColor], playerName, ClanInfo[clan][clanName], zone);
 		}
 	}
+
 	return true;
 }
+
 stock SendToClan(clanid, color, const text[], va_args<>)
 {
 	if(clanid == 0) return true;
@@ -29359,80 +29597,97 @@ CMD:jailmenu(playerid){
 	if(PlayerInfo[playerid][pJailTime] < 1) return Info(playerid, "Nu te afli in jail.");
 	SPD(playerid, DIALOG_JAIL, DIALOG_STYLE_LIST, "Inchisoare", "Evadeaza\nIesi pe Cautiune", "Alege", "Anuleaza");
 	return true;
-}		
-CMD:edith(playerid, params[]){
-	if(PlayerInfo[playerid][pAdmin] < 6) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
-	new id, action[8], value;
-	if(sscanf(params, "is[8]i", id, action, value) && !strmatch(action, "move")) return Info(playerid, "/edith [id] [action: move, price, int] [value]");
-	if(id < 1 || id > CaseJ) return Info(playerid, "ID-ul este invalid.");
-	if(strmatch(action, "move")){
-		new Float: x, Float: y, Float: z;
-		GetPlayerPos(playerid, x, y, z);
-		HouseInfo[id][hEntranceX] = x;
-		HouseInfo[id][hEntranceY] = y;
-		HouseInfo[id][hEntranceZ] = z;	
-		Query_Mysql("UPDATE `houses` SET `Entrancex` = '%f', `Entrancey` = '%f', `Entrancez` = '%f' WHERE `ID` = '%d'", x, y, z, id);
-		SendAdmins(COLOR_RED, "Admin >> {ffffff}%s a mutat casa %d la %0.2f, %0.2f, %0.2f.", 1, GetName(playerid), id, x, y, z);
+}
+
+CMD:edith(playerid, params[])
+{
+	if (PlayerInfo[playerid][pAdmin] < 6) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
+
+	extract params -> new id, string:action[8], value = cellmin; else return Info(playerid, "/edith [id] [action: move, price, int] [value]");
+	if (!(1 <= id <= CaseJ)) return Info(playerid, "ID-ul acestei casei este invalid!");
+
+	switch (YHash(action, false)) {
+		case _H<move>: {
+			new Float:x, Float:y, Float:z;
+			GetPlayerPos(playerid, x, y, z);
+
+			HouseInfo[id][hEntranceX] = x;
+			HouseInfo[id][hEntranceY] = y;
+			HouseInfo[id][hEntranceZ] = z;
+
+			Query_Mysql("UPDATE `houses` SET `Entrancex` = '%f', `Entrancey` = '%f', `Entrancez` = '%f' WHERE `ID` = '%d'", x, y, z, id);
+			SendAdmins(COLOR_RED, "Admin >> {ffffff}%s a mutat casa %d la %0.2f, %0.2f, %0.2f.", 1, GetName(playerid), id, x, y, z);
+		}
+		case _H<price>: {
+			if (!(0 <= value <= 999999999)) return Info(playerid, "Invalid value.");
+
+			HouseInfo[id][hPrice] = value;
+			Query_Mysql("UPDATE `houses` SET `Prices` = '%d' WHERE `ID` = '%d'", value, id);
+			SendAdmins(COLOR_RED, "Admin >> {ffffff}%s has edited the house %d price in $%s.", 1, GetName(playerid), id, FormatNumber(value));
+		}
+		case _H<int>: {
+			if (!(1 <= value < sizeof(HouseInteriors))) return Info(playerid, "Interior invalid (1 - %d).", sizeof(HouseInteriors) - 1);
+
+			new interior = floatround(HouseInteriors[value][3]);
+			HouseInfo[id][hExitX] = HouseInteriors[value][0]; 
+			HouseInfo[id][hExitY] = HouseInteriors[value][1];
+			HouseInfo[id][hExitZ] = HouseInteriors[value][2];
+			HouseInfo[id][hInterior] = interior;
+
+			Query_Mysql("UPDATE `houses` SET `Exitx` = '%f', `Exity` = '%f', `Exitz` = '%f', `Interior` = '%d' WHERE `ID` = '%d'", HouseInteriors[value][0], HouseInteriors[value][1], HouseInteriors[value][2], interior, id);
+		}
+		default: return Info(playerid, "Invalid action.");
 	}
-	else if(strmatch(action, "price")){
-		if(value < 0 || value > 999999999) return Info(playerid, "Invalid value.");
-		HouseInfo[id][hPrice] = value;
-		Query_Mysql("UPDATE `houses` SET `Prices` = '%d' WHERE `ID` = '%d'", value, id);
-		SendAdmins(COLOR_RED, "Admin >> {ffffff}%s has edited the house %d price in $%s.", 1, GetName(playerid), id, FormatNumber(value));
-	}
-	else if(strmatch(action, "int")){
-		if(value < 1 || value >= sizeof(HouseInteriors)) return Info(playerid, "Interior invalid (1 - 36).");
-		gString[0] = (EOS);
-		mysql_format(SQL, gString, 256, "UPDATE `houses` SET `Exitx` = '%f', `Exity` = '%f', `Exitz` = '%f', `Interior` = '%d' WHERE `id` = '%d'",
-			HouseInteriors[value][0], HouseInteriors[value][1], HouseInteriors[value][2], floatround(HouseInteriors[value][3]), id);
-		mysql_tquery(SQL, gString);
-		HouseInfo[id][hExitX] = HouseInteriors[value][0];
-		HouseInfo[id][hExitY] = HouseInteriors[value][1];
-		HouseInfo[id][hExitZ] = HouseInteriors[value][2];
-		HouseInfo[id][hInterior] = floatround(HouseInteriors[value][3]);
-	}
-	else return Info(playerid, "Parametru invalid.");
-	UpdateLabel(1, id); 
+
+	UpdateLabel(1, id);
 	return true;
 }
-CMD:editb(playerid, params[]){
-	if(PlayerInfo[playerid][pAdmin] < 6) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
-	new id, action[8], value;
-	if(sscanf(params, "is[8]i", id, action, value) && !strmatch(action, "move")) return Info(playerid, "/editb [id] [action: price, move, type, fee] [value]");
-	if(id < 1 || id > Bizuri) return Info(playerid, "Invalid business id.");
-	if(strmatch(action, "price")){
-		if(value < 0 || value > 999999999) return Info(playerid, "Invalid value.");
-		BizzInfo[id][bPrice] = value;
-		Query_Mysql("UPDATE `bizz` SET `Prices` = '%d' WHERE `ID` = '%d'", value, id);
-		SendAdmins(COLOR_RED, "Admin >> {ffffff}%s a setat pretul bizului %d la $%s.", 1, GetName(playerid), id, FormatNumber(value));
+
+CMD:editb(playerid, params[])
+{
+	if (PlayerInfo[playerid][pAdmin] < 6) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
+
+	extract params -> new id, string:action[8], value = cellmin; else return Info(playerid, "/editb [id] [action: price, move, type, fee] [value]");
+	if (!(1 <= id <= Bizuri)) return Info(playerid, "Invalid business id.");
+
+	switch (YHash(action, false)) {
+		case _H<price>: {
+			if (!(0 <= value <= 999999999)) return Info(playerid, "Invalid value.");
+
+			BizzInfo[id][bPrice] = value;
+			Query_Mysql("UPDATE `bizz` SET `Prices` = '%d' WHERE `ID` = '%d'", value, id);
+			SendAdmins(COLOR_RED, "Admin >> {ffffff}%s a setat pretul bizului %d la $%s.", 1, GetName(playerid), id, FormatNumber(value));
+		}
+		case _H<move>: {
+			new Float:x, Float:y, Float:z;
+			GetPlayerPos(playerid, x, y, z);
+
+			BizzInfo[id][bEntranceX] = x;
+			BizzInfo[id][bEntranceY] = y;
+			BizzInfo[id][bEntranceZ] = z;
+
+			Query_Mysql("UPDATE `bizz` SET `EntranceX` = '%f', `EntranceY` = '%f', `EntranceZ` = '%f' WHERE `ID` = '%d'", x, y, z, id);
+			SendAdmins(COLOR_RED, "Admin >> {ffffff}%s a mutat afacerea %d la %0.2f, %0.2f, %0.2f.", 1, GetName(playerid), id, x, y, z);
+		}
+		case _H<type>: {
+			if (!(1 <= value < sizeof(InterioareA))) return Info(playerid, "Invalid value.");
+
+			BizzInfo[id][bType] = value;
+			Query_Mysql("UPDATE `bizz` SET `Type` = '%d' WHERE `ID` = '%d'", value, id);
+		}
+		case _H<fee>: {
+			if (!(1 <= value <= 50_000)) return Info(playerid, "Suma invalida.");
+
+			BizzInfo[id][bEntranceCost] = value;
+			Query_Mysql("UPDATE `bizz` SET `EntranceCost` = '%d' WHERE `ID` = '%d'", value, id);
+		}
+		default: return Info(playerid, "Invalid Action.");
 	}
-	else if(strmatch(action, "move")){
-		new Float: x, Float: y, Float: z;
-		GetPlayerPos(playerid, x, y, z);
-		BizzInfo[id][bEntranceX] = x;
-		BizzInfo[id][bEntranceY] = y;
-		BizzInfo[id][bEntranceZ] = z;
-		Query_Mysql("UPDATE `bizz` SET `EntranceX` = '%f', `EntranceY` = '%f', `EntranceZ` = '%f' WHERE `ID` = '%d'", x, y, z, id);
-		SendAdmins(COLOR_RED, "Admin >> {ffffff}%s a mutat afacerea %d la %0.2f, %0.2f, %0.2f.", 1, GetName(playerid), id, x, y, z);
-	}
-	else if(strmatch(action, "type")){
-		if(value < 1 || value >= sizeof(InterioareA)) return Info(playerid, "Invalid value.");
-		gString[0] = (EOS);
-		mysql_format(SQL, gString, 256, "update bizz set Type = %d where id = %d", value, id);
-		mysql_tquery(SQL, gString);
-		BizzInfo[id][bType] = value;
-	}
-	else if(strmatch(action, "fee")){
-		if(value < 1 || value > 50_000) return Info(playerid, "Suma invalida.");
-		gString[0] = (EOS);
-		mysql_format(SQL, gString, 256, "update bizz set EntranceCost = %d where id = %d", value, id);
-		mysql_tquery(SQL, gString);
-		BizzInfo[id][bEntranceCost] = value;
-	}
-	else return Info(playerid, "Parametru invalid.");
+
 	UpdateLabel(2, id);
 	return true;
 }
+
 function Crates(playerid)
 {
 	if(GetPVarInt(playerid, "CrateType"))
@@ -29449,6 +29704,7 @@ function Crates(playerid)
 
 	return true;
 }
+
 function ShowCrates(playerid)
 {
 	new
@@ -30845,276 +31101,286 @@ CMD:vouchers(playerid)
 	SPD(playerid, DIALOG_VOUCHERS, DIALOG_STYLE_LIST, "Vouchere", gString, "Alege", "Anuleaza");
 	return true;
 }
-CMD:accept(playerid, params[]){
-	new item[64], id; if(sscanf(params, "s[64]u", item, id)){
+
+//de testat
+CMD:accept(playerid, params[])
+{
+	extract params -> new string:item[16], player:id; else
+	{
 		Info(playerid, "/accept [item] [id]");
-		Info(playerid, "Optiuni: invite, gun, ticket, dice, cinvite, materials, live, drugs, box, duel, heal, drink, food.");
+		Info(playerid, "Optiuni: invite, gun, ticket, dice, cinvite, materials, live, box, duel, heal, med, drink, food.");
 		return true;
 	}
-	if(id == INVALID_PLAYER_ID || !IsPlayerConnected(id) || !Logat[id]) return Info(playerid, "ID-ul este invalid.");
-	if(strcmp(item, "trade", true) == 0) acceptTrade(playerid, id);
-	else if(strcmp(item, "invite", true) == 0){
-		if(PlayerInfo[playerid][pMember] >= 1) return Info(playerid, "Deja te afli intr-o factiune.");
-		if(FactionOffer[playerid] == -1) return Info(playerid, "Nu ai primit o invitatie.");
-		if(PlayerInfo[FactionOffer[playerid]][pMember] < 1) return Info(playerid, "Playerul ce ti-a dat invite nu este intr-o factiune.");
-		if(pfVehicle[playerid] != -1) DestroyVehicleEx(pfVehicle[playerid]), Iter_Remove(fVehicles[PlayerInfo[playerid][pMember]], pfVehicle[playerid]), pfVehicle[playerid] = -1;
-		PlayerInfo[playerid][pMember] = PlayerInfo[FactionOffer[playerid]][pMember]; PlayerInfo[playerid][pRank] = 1; PlayerInfo[playerid][pFactionJoin] = gettime();
-		Iter_Add(FactionMembers[PlayerInfo[playerid][pMember]], playerid);
-		SetPlayerVirtualWorld(playerid, 0);
-		if(!IsACop(playerid))
-		{
-			SetPlayerFactionColor(playerid);
+
+	if (id == INVALID_PLAYER_ID || !IsPlayerConnected(id) || !Logat[id]) return Info(playerid, "ID-ul este invalid.");
+
+	switch (YHash(item, false)) {
+		case _H<trade>: acceptTrade(playerid, id);
+		case _H<invite>: {
+			new offer = FactionOffer[playerid];
+			if (PlayerInfo[playerid][pMember] >= 1) return Info(playerid, "Deja te afli intr-o factiune.");
+			if (offer == -1) return Info(playerid, "Nu ai primit o invitatie.");
+			if (!IsPlayerConnected(offer) || PlayerInfo[offer][pMember] < 1) return Info(playerid, "Playerul ce ti-a dat invite nu este intr-o factiune.");
+
+			new faction = PlayerInfo[offer][pMember];
+			if (pfVehicle[playerid] != -1)
+			{
+				DestroyVehicleEx(pfVehicle[playerid]);
+				Iter_Remove(fVehicles[faction], pfVehicle[playerid]);
+				pfVehicle[playerid] = -1;
+			}
+
+			new joinTime = gettime();
+			PlayerInfo[playerid][pMember] = faction;
+			PlayerInfo[playerid][pRank] = 1;
+			PlayerInfo[playerid][pFactionJoin] = joinTime;
+			PlayerInfo[playerid][pRaport] = 0;
+
+			Iter_Add(FactionMembers[faction], playerid);
+			SetPlayerVirtualWorld(playerid, 0);
+			if (!IsACop(playerid)) SetPlayerFactionColor(playerid);
+			defer Spawn(playerid, PlayerInfo[playerid][pSession]);
+			ResetSetGuns(playerid);
+
+			Info(playerid, "You are now a member of the %s.", FactionName(faction));
+			SendFamilyMessage(faction, COLOR_SERVER, "Faction >> {ffffff}%s has joined the group (invited by %s).", GetName(playerid), GetName(offer));
+			Query_Mysql("UPDATE `users` SET `Member` = '%d', `Rank` = '1', `FactionJoin` = '%d', `FactionTime` = '0', `Raport` = '0' WHERE `id` = '%d'",
+				faction, joinTime, PlayerInfo[playerid][pSQLID]);
+			Query_Mysql("INSERT INTO faction_logs (`text`, `player`, `leader`) VALUES ('%s has joined the group %s (invited by %s).', '%d', '%d')",
+				GetName(playerid), FactionName(faction), GetName(offer), PlayerInfo[playerid][pSQLID], PlayerInfo[offer][pSQLID]);
+			FactionOffer[playerid] = -1;
 		}
-		defer Spawn(playerid, PlayerInfo[playerid][pSession]);
-		Info(playerid, "You are now a member of the %s.", FactionName(PlayerInfo[playerid][pMember]));
-		SendFamilyMessage(PlayerInfo[playerid][pMember], COLOR_SERVER, "Faction >> {ffffff}%s has joined the group (invited by %s).", GetName(playerid), GetName(FactionOffer[playerid]));
-		Query_Mysql("UPDATE `users` SET `Member` = '%d', `Rank` = '1', `FactionJoin` = '%d' WHERE `id` = '%d'", PlayerInfo[playerid][pMember], PlayerInfo[playerid][pFactionJoin], PlayerInfo[playerid][pSQLID]);
-		Query_Mysql("INSERT INTO faction_logs (`text`, `player`,`leader`) VALUES ('%s has joined the group %s (invited by %s).','%d','%d')", GetName(playerid), FactionName(PlayerInfo[playerid][pMember]), GetName(FactionOffer[playerid]), PlayerInfo[playerid][pSQLID], PlayerInfo[FactionOffer[playerid]][pSQLID]);
-		Query_Mysql("UPDATE `users` SET `FactionTime` = '0' WHERE `id` = '%d'", PlayerInfo[playerid][pSQLID]);
-		PlayerInfo[playerid][pRaport] = 0;
-		pUpdateInt(playerid, "Raport", 0);
-		ResetSetGuns(playerid);
-	} else if(strcmp(item, "cinvite", true) == 0){
-		if(GetPVarInt(playerid, "cinvitePlayer") == -1) return Info(playerid, "Acest jucator nu este conectat.");
-		if(id != GetPVarInt(playerid, "cinvitePlayer")) return Info(playerid, "Nu acest jucator ti-a oferit o invitatie in clan.");
-		PlayerInfo[playerid][pClan] = PlayerInfo[id][pClan];
-		pUpdateInt(playerid, "Clan", PlayerInfo[playerid][pClan]);
-		PlayerInfo[playerid][pCRank] = 1;
-		pUpdateInt(playerid, "CRank", 1);
-		pUpdateInt(playerid, "ClanTime", 0);
-		inviteToClan(playerid, id, PlayerInfo[playerid][pClan]);
-		Iter_Add(InClan[PlayerInfo[playerid][pClan]], playerid);
-		ProgressToPerkMissions(playerid, 6, 1);
-	} else if(strcmp(item, "materials", true) == 0){
-		if(MatsOffer[playerid] < 0) return true;
-		if(PlayerInfo[playerid][pConnectTime] < 5) return Info(playerid, "Nu ai 5 ore.");
-		if(MatsOffer[playerid] != id) return Info(playerid, "This player has not offered you materials.");
-		if(GetPlayerCash(playerid) < MatsPrice[playerid]) return Info(playerid, "Nu ai suficienti bani.");
-		PlayerInfo[playerid][pMats] += MatsAmmo[playerid]; PlayerInfo[MatsOffer[playerid]][pMats] -= MatsAmmo[playerid];
-		GivePlayerCash(playerid, -MatsPrice[playerid]); GivePlayerCash(MatsOffer[playerid], MatsPrice[playerid]);
-		Info(playerid, "You buy %d materials for $%s from %s.", MatsAmmo[playerid], FormatNumber(MatsPrice[playerid]), GetName(MatsOffer[playerid]));
-		Info(MatsOffer[playerid], "%s bought your materials for $%s.", GetName(playerid), FormatNumber(MatsPrice[playerid]));
-		pUpdateInt(playerid, "Materials", PlayerInfo[playerid][pMats]); pUpdateInt(MatsOffer[playerid], "Materials", PlayerInfo[MatsOffer[playerid]][pMats]);
-		MatsOffer[playerid] = -1; MatsAmmo[playerid] = 0; MatsPrice[playerid] = 0;
-	} else if(strcmp(item, "gun", true) == 0){
-		if(SellgunOffer[playerid] < 0) return true;
-		if(SellgunOffer[playerid] != id) return Info(playerid, "This player has not offered you gun.");
-		if(GetPlayerCash(playerid) < SellgunPrice[playerid]) return Info(playerid, "Nu ai suficienti bani.");
-		new weaponid, ammo, price, mats, idoffer;
-		weaponid = SellgunID[playerid]; ammo = SellgunAmmo[playerid]; price = SellgunPrice[playerid]; mats = SellgunMats[playerid]; idoffer = SellgunOffer[playerid]; 
-		GivePlayerWeapon(playerid, weaponid, ammo);
-		PlayerInfo[idoffer][pMats] -= mats; pUpdateInt(idoffer, "Materials", PlayerInfo[idoffer][pMats]);
-		GivePlayerCash(playerid, -price); GivePlayerCash(idoffer, price);
-		Info(idoffer, "I-ai dat lui %s, o arma cu %d gloante, pentru %d materiale.", GetName(playerid), ammo, mats);
-		Info(playerid, "Ai primit o arma cu %d gloante de la %s.", ammo, GetName(idoffer)); 			
-		SellgunOffer[playerid] = -1; SellgunPrice[playerid] = 0; SellgunMats[playerid] = 0; SellgunAmmo[playerid] = 0; SellgunID[playerid] = 0;
-	} else if(strcmp(item, "ticket", true) == 0){
-		if(TicketOffer[playerid] == -1) return Info(playerid, "Nu ti-a dat nimeni o amenda.");
-		if(TicketOffer[playerid] != id) return Info(playerid, "This player has not offered you ticket.");
-		if(!IsPlayerConnected(id)) return Info(playerid, "Acel player nu este conectat.");
-		if(GetDistanceBetweenPlayers(playerid, id) > 5.0) return Info(playerid, "Esti prea departe de acel jucator.");
-		if(GetPlayerCash(playerid) < TicketMoney[playerid]) return Info(playerid, "Nu ai suficienti bani.");
-		Info(playerid, "You have paid the $%s ticket %s issued you.", FormatNumber(TicketMoney[playerid]), GetName(id));
-		Info(id, "%s has accepted the $%s ticket you issued them.", GetName(playerid), FormatNumber(TicketMoney[playerid]));
-		GivePlayerCash(playerid, -TicketMoney[playerid]); GivePlayerCash(id, TicketMoney[playerid]);
-		PlayerInfo[id][pRaport] ++;
-		pUpdateInt(id, "Raport", PlayerInfo[id][pRaport]);
-		TicketOffer[playerid] = -1;
-		TicketMoney[playerid] = 0;
-	} else if(strcmp(item, "live", true) == 0){
-		if(LiveOffer[playerid] == -1) return true;
-		if(LiveOffer[playerid] != id) return true;
-		if(!IsPlayerConnected(LiveOffer[playerid])) return Info(playerid, "Acel jucator nu este conectat.");
-		if(Iter_Contains(Nearby[playerid], LiveOffer[playerid])){
-			if(TalkingLive[id] == false) PlayerInfo[id][pRaport] ++; pUpdateInt(id, "Raport", PlayerInfo[id][pRaport]);
-			Info(id, "%s accepted live interview.", GetName(playerid));
-			FreezePlayer(playerid, true); FreezePlayer(id, true);
-			TalkingLive[playerid] = true; TalkingLive[LiveOffer[playerid]] = true; LiveOffer[playerid] = -1;
-		}	
-	} /*else if(strcmp(item, "drugs", true) == 0){
-		if(DrugOffer[playerid] == -1) return true;
-		if(PlayerInfo[playerid][pConnectTime] < 5) return Info(playerid, "Nu ai 5 ore.");
-		if(DrugOffer[playerid] != id) return Info(playerid, "This player has not offered you drugs.");
-		if(GetPlayerCash(playerid) < DrugPrice[playerid]) return Info(playerid, "Nu ai bani.");
-		if(!IsPlayerConnected(DrugOffer[playerid])) return Info(playerid, "Acel player nu este conectat.");
-		if(PlayerInfo[playerid][pDrugs] > 50) return Info(playerid, "You are fully loaded with drugs, use them first.");
-		Info(playerid, "You bought %d gram for $%s from Drugs dealer %s.", DrugGram[playerid], FormatNumber(DrugPrice[playerid]), GetName(DrugOffer[playerid]));
-		Info(DrugOffer[playerid], "%s has bought your %d gram..", GetName(playerid), DrugGram[playerid]);
-		GivePlayerCash(DrugOffer[playerid], DrugPrice[playerid]); GivePlayerCash(playerid, -DrugPrice[playerid]);
-		PlayerInfo[playerid][pDrugs] += DrugGram[playerid]; PlayerInfo[DrugOffer[playerid]][pDrugs] -= DrugGram[playerid];
-		pUpdateInt(DrugOffer[playerid], "Drugs", PlayerInfo[DrugOffer[playerid]][pDrugs]); pUpdateInt(playerid, "Drugs", PlayerInfo[playerid][pDrugs]);
-		DrugOffer[playerid] = -1; DrugPrice[playerid] = 0; DrugGram[playerid] = 0;
-	} */
-	else if(strcmp(item, "dice", true) == 0){
-		if(PlayerInfo[playerid][pConnectTime] < 5) return Info(playerid, "Nu ai 5 ore.");	
-		if(DiceRequest[playerid] == -1) return Info(playerid, "Nobody invited you to play dice.");
-		if(DiceRequest[playerid] != id) return Info(playerid, "That player didn't invited you to play dice with him.");
-		if(GetPlayerCash(playerid) < DiceMoney[playerid]) return Info(playerid, "You or your adversary doesn't have enough money to play dice.");
-		if(GetPlayerCash(id) < DiceMoney[playerid]) return Info(playerid, "You or your adversary doesn't have enough money to play dice.");
-		if(GetDistanceBetweenPlayers(playerid, DiceRequest[playerid]) > 10) return Info(playerid, "Nu te afli langa acel player.");
+		case _H<cinvite>: {
+			new cinv = GetPVarInt(playerid, "cinvitePlayer");
+			if (cinv == -1) return Info(playerid, "Acest jucator nu este conectat.");
+			if (id != cinv) return Info(playerid, "Nu acest jucator ti-a oferit o invitatie in clan.");
 
-		DiceMoney[id] = DiceMoney[playerid];
+			new clan = PlayerInfo[id][pClan];
+			PlayerInfo[playerid][pClan] = clan;
+			PlayerInfo[playerid][pCRank] = 1;
+			pUpdateInt(playerid, "Clan", clan);
+			pUpdateInt(playerid, "CRank", 1);
+			pUpdateInt(playerid, "ClanTime", 0);
+			inviteToClan(playerid, id, clan);
+			Iter_Add(InClan[clan], playerid);
+			ProgressToPerkMissions(playerid, 6, 1);
+		}
+		case _H<materials>: {
+			new seller = MatsOffer[playerid], mats = MatsAmmo[playerid], price = MatsPrice[playerid];
+			if (seller < 0) return true;
+			if (PlayerInfo[playerid][pConnectTime] < 5) return Info(playerid, "Nu ai 5 ore.");
+			if (seller != id) return Info(playerid, "This player has not offered you materials.");
+			if (!IsPlayerConnected(seller)) return Info(playerid, "Acel player nu este conectat.");
+			if (GetPlayerCash(playerid) < price) return Info(playerid, "Nu ai suficienti bani.");
 
-		DicePartner[playerid] = id;
-		DicePartner[id] = playerid;
+			PlayerInfo[playerid][pMats] += mats;
+			PlayerInfo[seller][pMats] -= mats;
+			GivePlayerCash(playerid, -price);
+			GivePlayerCash(seller, price);
+			pUpdateInt(playerid, "Materials", PlayerInfo[playerid][pMats]);
+			pUpdateInt(seller, "Materials", PlayerInfo[seller][pMats]);
 
-		ShowDice(playerid);
+			Info(playerid, "You buy %d materials for $%s from %s.", mats, FormatNumber(price), GetName(seller));
+			Info(seller, "%s bought your materials for $%s.", GetName(playerid), FormatNumber(price));
 
-		ShowDice(id);
+			MatsOffer[playerid] = -1;
+			MatsAmmo[playerid] = 0;
+			MatsPrice[playerid] = 0;
+		}
+		case _H<gun>: {
+			new seller = SellgunOffer[playerid], price = SellgunPrice[playerid];
+			if (seller < 0) return true;
+			if (seller != id) return Info(playerid, "This player has not offered you gun.");
+			if (!IsPlayerConnected(seller)) return Info(playerid, "Acel player nu este conectat.");
+			if (GetPlayerCash(playerid) < price) return Info(playerid, "Nu ai suficienti bani.");
 
-		SendMsg(playerid, COLOR_SERVER, "Dice >> {ffffff}Trebuie sa apesi pe zaruri, apoi adversarul sa faca acelas lucru.");
-		SendMsg(id, COLOR_SERVER, "Dice >> {ffffff}Trebuie sa apesi pe zaruri, apoi adversarul sa faca acelas lucru.");
+			new weaponid = SellgunID[playerid], ammo = SellgunAmmo[playerid], mats = SellgunMats[playerid];
+			GivePlayerWeapon(playerid, weaponid, ammo);
+			PlayerInfo[seller][pMats] -= mats;
+			pUpdateInt(seller, "Materials", PlayerInfo[seller][pMats]);
+			GivePlayerCash(playerid, -price);
+			GivePlayerCash(seller, price);
 
-		DiceRequest[playerid] = -1;
-	} else if(strcmp(item, "box", true) == 0){
-		if(GetPVarInt(playerid, "atype") != 1) return true;
-		if(GetPVarInt(playerid, "ainvite") == 999) return Info(playerid, "Nobody invited you to play box.");
-		if(GetPVarInt(playerid, "ainvite") != id) return Info(playerid, "That player didn't invited you to play box with him.");
-		if(GetPlayerCash(playerid) < GetPVarInt(playerid, "amoney")) return Info(playerid, "Nu ai bani.");
-		if(GetPlayerCash(id) < GetPVarInt(playerid, "amoney")) return Info(playerid, "Acel jucator nu are bani.");
-		if(GetDistanceBetweenPlayers(playerid, id) > 10) return Info(playerid, "Nu te afli langa acel player.");
-		SetPlayerPosEx(playerid, 763.1862, -1.9211, 1001.5942); SetPlayerPosEx(id, 758.7480, 2.5029, 1001.5942);
-		SetPlayerFacingAngle(playerid, 45); SetPlayerFacingAngle(id, 227);
-		SetPlayerInterior(playerid, 5); SetPlayerVirtualWorld(playerid, playerid + 1); SetPlayerInterior(id, 5); SetPlayerVirtualWorld(id, playerid + 1);
-		SetPlayerHP(playerid, 100); SetPlayerHP(id, 100); 
-		FreezePlayer(playerid, true); FreezePlayer(id, true);
-		ResetPlayerWeapons(playerid); ResetPlayerWeapons(id);
-		GivePlayerCash(playerid, -GetPVarInt(playerid, "amoney")); GivePlayerCash(id, -GetPVarInt(playerid, "amoney"));
-		SetPVarInt(playerid, "aoponent", id); SetPVarInt(id, "aoponent", playerid);
-		defer UnfreezeTimer(playerid, PlayerInfo[playerid][pSession]); defer UnfreezeTimer(id, PlayerInfo[id][pSession]);
-	} else if(strcmp(item, "duel", true) == 0){
-		if(GetPVarInt(playerid, "atype") != 2) return true;
-		if(GetPVarInt(playerid, "ainvite") == 999) return Info(playerid, "Nobody invited you to play duel.");
-		if(GetPVarInt(playerid, "ainvite") != id) return Info(playerid, "That player didn't invited you to play duel with him.");
-		if(GetPlayerCash(playerid) < GetPVarInt(playerid, "amoney")) return Info(playerid, "Nu ai bani.");
-		if(GetPlayerCash(id) < GetPVarInt(playerid, "amoney")) return Info(playerid, "Acel jucator nu are bani.");
-		if(GetDistanceBetweenPlayers(playerid, id) > 10) return Info(playerid, "Nu te afli langa acel player.");
-		SetPlayerPosEx(playerid, -2738.7600, -251.9838, 7.1875); SetPlayerPosEx(id, -2766.9038, -252.3474, 7.1875);
-		SetPlayerFacingAngle(playerid, 90); SetPlayerFacingAngle(id, 270);
-		SetPlayerVirtualWorld(playerid, playerid + 1); SetPlayerVirtualWorld(id, playerid + 1);
-		SetPlayerHP(playerid, 100); SetPlayerHP(id, 100); 
-		FreezePlayer(playerid, true); FreezePlayer(id, true);
-		ResetPlayerWeapons(playerid); ResetPlayerWeapons(id);
-		GivePlayerWeapon(playerid, 24, 9999); GivePlayerWeapon(playerid, 31, 9999); GivePlayerWeapon(id, 24, 9999); GivePlayerWeapon(id, 31, 9999);
-		GivePlayerCash(playerid, -GetPVarInt(playerid, "amoney")); GivePlayerCash(id, -GetPVarInt(playerid, "amoney"));
-		SetPVarInt(playerid, "aoponent", id); SetPVarInt(id, "aoponent", playerid);
-		defer UnfreezeTimer(playerid, PlayerInfo[playerid][pSession]); defer UnfreezeTimer(id, PlayerInfo[id][pSession]);
-	} else if(strmatch(item, "heal")){
-		new
-			id2 = HealRequest[playerid]
-		;
+			Info(seller, "I-ai dat lui %s, o arma cu %d gloante, pentru %d materiale.", GetName(playerid), ammo, mats);
+			Info(playerid, "Ai primit o arma cu %d gloante de la %s.", ammo, GetName(seller));
 
-		if(id2 != id || PlayerInfo[id][pMember] != 7)
-			return SendMsg(playerid, COLOR_SERVER, "Accept Heal >> {ffffff}Jucatorul nu ti-a oferit heal.");
+			SellgunOffer[playerid] = -1;
+			SellgunPrice[playerid] = 0;
+			SellgunMats[playerid] = 0;
+			SellgunAmmo[playerid] = 0;
+			SellgunID[playerid] = 0;
+		}
+		case _H<ticket>: {
+			new price = TicketMoney[playerid];
+			if (TicketOffer[playerid] == -1) return Info(playerid, "Nu ti-a dat nimeni o amenda.");
+			if (TicketOffer[playerid] != id) return Info(playerid, "This player has not offered you ticket.");
+			if (GetDistanceBetweenPlayers(playerid, id) > 5.0) return Info(playerid, "Esti prea departe de acel jucator.");
+			if (GetPlayerCash(playerid) < price) return Info(playerid, "Nu ai suficienti bani.");
 
-		if(GetPlayerHP(playerid) > 90)
-			return SendMsg(playerid, COLOR_SERVER, "Accept Heal >> {ffffff}Nu poti avea peste 90HP.");
+			GivePlayerCash(playerid, -price);
+			GivePlayerCash(id, price);
+			PlayerInfo[id][pRaport]++;
+			pUpdateInt(id, "Raport", PlayerInfo[id][pRaport]);
 
-		if(GetDistanceBetweenPlayers(playerid, id) > 5)
-			return SendMsg(playerid, COLOR_SERVER, "Accept Heal >> {ffffff}Nu esti langa acel jucator.");
+			Info(playerid, "You have paid the $%s ticket %s issued you.", FormatNumber(price), GetName(id));
+			Info(id, "%s has accepted the $%s ticket you issued them.", GetName(playerid), FormatNumber(price));
 
-		if(GetPlayerCash(playerid) < 5000)
-			return SendMsg(playerid, COLOR_SERVER, "Accept Heal >> {ffffff}Nu ai $5,000");
+			TicketOffer[playerid] = -1;
+			TicketMoney[playerid] = 0;
+		}
+		case _H<live>: {
+			new host = LiveOffer[playerid];
+			if (host == -1 || host != id) return true;
+			if (!IsPlayerConnected(host)) return Info(playerid, "Acel jucator nu este conectat.");
+			if (Iter_Contains(Nearby[playerid], host))
+			{
+				if (!TalkingLive[id])
+				{
+					PlayerInfo[id][pRaport]++;
+					pUpdateInt(id, "Raport", PlayerInfo[id][pRaport]);
+				}
+				Info(id, "%s accepted live interview.", GetName(playerid));
+				FreezePlayer(playerid, true);
+				FreezePlayer(id, true);
+				TalkingLive[playerid] = true;
+				TalkingLive[host] = true;
+				LiveOffer[playerid] = -1;
+			}
+		}
+		case _H<dice>: {
+			new money = DiceMoney[playerid];
+			if (PlayerInfo[playerid][pConnectTime] < 5) return Info(playerid, "Nu ai 5 ore.");
+			if (DiceRequest[playerid] == -1) return Info(playerid, "Nobody invited you to play dice.");
+			if (DiceRequest[playerid] != id) return Info(playerid, "That player didn't invited you to play dice with him.");
+			if (GetPlayerCash(playerid) < money || GetPlayerCash(id) < money) return Info(playerid, "You or your adversary doesn't have enough money to play dice.");
+			if (GetDistanceBetweenPlayers(playerid, id) > 10.0) return Info(playerid, "Nu te afli langa acel player.");
 
-		GivePlayerCash(playerid, -5000);
-		GivePlayerCash(id, 5000);
+			DiceMoney[id] = money;
+			DicePartner[playerid] = id;
+			DicePartner[id] = playerid;
+			DiceRequest[playerid] = -1;
 
-		SendMsg(playerid, COLOR_SERVER, "Heal >> {ffffff}Ai platit $5,000 pentru heal de la %s.", GetName(id));
-		SendMsg(id, COLOR_SERVER, "Heal >> {ffffff}%s ti-a platit $5,000 pentru heal.", GetName(playerid));
+			ShowDice(playerid);
+			ShowDice(id);
+			SendMsg(playerid, COLOR_SERVER, "Dice >> {ffffff}Trebuie sa apesi pe zaruri, apoi adversarul sa faca acelas lucru.");
+			SendMsg(id, COLOR_SERVER, "Dice >> {ffffff}Trebuie sa apesi pe zaruri, apoi adversarul sa faca acelas lucru.");
+		}
+		case _H<box>, _H<duel>: {
+			new bool:isDuel = (YHash(item, false) == _H<duel>);
+			new expectedType = isDuel ? 2 : 1;
+			if (GetPVarInt(playerid, "atype") != expectedType) return true;
 
-		SetPlayerHP(playerid, 100);
+			new invite = GetPVarInt(playerid, "ainvite");
+			if (invite == 999) return Info(playerid, isDuel ? "Nobody invited you to play duel." : "Nobody invited you to play box.");
+			if (invite != id) return Info(playerid, isDuel ? "That player didn't invited you to play duel with him." : "That player didn't invited you to play box with him.");
 
-		PlayerInfo[id][pRaport] ++;
-		pUpdateInt(id, "Raport", PlayerInfo[id][pRaport]);
+			new stake = GetPVarInt(playerid, "amoney");
+			if (GetPlayerCash(playerid) < stake) return Info(playerid, "Nu ai bani.");
+			if (GetPlayerCash(id) < stake) return Info(playerid, "Acel jucator nu are bani.");
+			if (GetDistanceBetweenPlayers(playerid, id) > 10.0) return Info(playerid, "Nu te afli langa acel player.");
 
-	} else if(strmatch(item, "med")){
-		new
-			id2 = MedRequest[playerid]
-		;
+			new vw = playerid + 1;
+			SetPlayerVirtualWorld(playerid, vw);
+			SetPlayerVirtualWorld(id, vw);
+			SetPlayerHP(playerid, 100);
+			SetPlayerHP(id, 100);
+			FreezePlayer(playerid, true);
+			FreezePlayer(id, true);
+			ResetPlayerWeapons(playerid);
+			ResetPlayerWeapons(id);
+			GivePlayerCash(playerid, -stake);
+			GivePlayerCash(id, -stake);
+			SetPVarInt(playerid, "aoponent", id);
+			SetPVarInt(id, "aoponent", playerid);
 
-		if(id2 != id || PlayerInfo[id][pMember] != 7)
-			return SendMsg(playerid, COLOR_SERVER, "Accept Med >> {ffffff}Jucatorul nu ti-a oferit med.");
+			if (isDuel)
+			{
+				SetPlayerPosEx(playerid, -2738.7600, -251.9838, 7.1875);
+				SetPlayerPosEx(id, -2766.9038, -252.3474, 7.1875);
+				SetPlayerFacingAngle(playerid, 90);
+				SetPlayerFacingAngle(id, 270);
+				GivePlayerWeapon(playerid, 24, 9999);
+				GivePlayerWeapon(playerid, 31, 9999);
+				GivePlayerWeapon(id, 24, 9999);
+				GivePlayerWeapon(id, 31, 9999);
+			}
+			else
+			{
+				SetPlayerPosEx(playerid, 763.1862, -1.9211, 1001.5942);
+				SetPlayerPosEx(id, 758.7480, 2.5029, 1001.5942);
+				SetPlayerFacingAngle(playerid, 45);
+				SetPlayerFacingAngle(id, 227);
+				SetPlayerInterior(playerid, 5);
+				SetPlayerInterior(id, 5);
+			}
 
-		if(GetDistanceBetweenPlayers(playerid, id) > 5)
-			return SendMsg(playerid, COLOR_SERVER, "Accept Med >> {ffffff}Nu esti langa acel jucator.");
+			defer UnfreezeTimer(playerid, PlayerInfo[playerid][pSession]);
+			defer UnfreezeTimer(id, PlayerInfo[id][pSession]);
+		}
+		case _H<heal>: {
+			if (HealRequest[playerid] != id || PlayerInfo[id][pMember] != 7) return SendMsg(playerid, COLOR_SERVER, "Accept Heal >> {ffffff}Jucatorul nu ti-a oferit heal.");
+			if (GetPlayerHP(playerid) > 90) return SendMsg(playerid, COLOR_SERVER, "Accept Heal >> {ffffff}Nu poti avea peste 90HP.");
+			if (GetDistanceBetweenPlayers(playerid, id) > 5.0) return SendMsg(playerid, COLOR_SERVER, "Accept Heal >> {ffffff}Nu esti langa acel jucator.");
+			if (GetPlayerCash(playerid) < 5000) return SendMsg(playerid, COLOR_SERVER, "Accept Heal >> {ffffff}Nu ai $5,000");
 
-		if(GetPlayerCash(playerid) < 50000)
-			return SendMsg(playerid, COLOR_SERVER, "Accept Med >> {ffffff}Nu ai $50,000");
+			GivePlayerCash(playerid, -5000);
+			GivePlayerCash(id, 5000);
+			SetPlayerHP(playerid, 100);
+			PlayerInfo[id][pRaport]++;
+			pUpdateInt(id, "Raport", PlayerInfo[id][pRaport]);
+			HealRequest[playerid] = -1;
 
-		if(PlayerInfo[playerid][pMedKit])
-			return SendMsg(playerid, COLOR_SERVER, "Accept Med >> {ffffff}Ai deja o trusa medicala.");
+			SendMsg(playerid, COLOR_SERVER, "Heal >> {ffffff}Ai platit $5,000 pentru heal de la %s.", GetName(id));
+			SendMsg(id, COLOR_SERVER, "Heal >> {ffffff}%s ti-a platit $5,000 pentru heal.", GetName(playerid));
+		}
+		case _H<med>: {
+			if (MedRequest[playerid] != id || PlayerInfo[id][pMember] != 7) return SendMsg(playerid, COLOR_SERVER, "Accept Med >> {ffffff}Jucatorul nu ti-a oferit med.");
+			if (GetDistanceBetweenPlayers(playerid, id) > 5.0) return SendMsg(playerid, COLOR_SERVER, "Accept Med >> {ffffff}Nu esti langa acel jucator.");
+			if (GetPlayerCash(playerid) < 50000) return SendMsg(playerid, COLOR_SERVER, "Accept Med >> {ffffff}Nu ai $50,000");
+			if (PlayerInfo[playerid][pMedKit]) return SendMsg(playerid, COLOR_SERVER, "Accept Med >> {ffffff}Ai deja o trusa medicala.");
 
-		GivePlayerCash(playerid, -50000);
-		GivePlayerCash(id, 50000);
+			GivePlayerCash(playerid, -50000);
+			GivePlayerCash(id, 50000);
+			PlayerInfo[playerid][pMedKit] = true;
+			PlayerInfo[id][pRaport]++;
+			pUpdateInt(playerid, "MedKit", true);
+			pUpdateInt(id, "Raport", PlayerInfo[id][pRaport]);
+			MedRequest[playerid] = -1;
 
-		SendMsg(playerid, COLOR_SERVER, "Accept Med >> {ffffff}Ai platit $50,000 pentru o trusa medicala de la %s.", GetName(id));
-		SendMsg(id, COLOR_SERVER, "Accept Med >> {ffffff}%s ti-a platit $50,000 pentru o trusa medicala.", GetName(playerid));
+			SendMsg(playerid, COLOR_SERVER, "Accept Med >> {ffffff}Ai platit $50,000 pentru o trusa medicala de la %s.", GetName(id));
+			SendMsg(id, COLOR_SERVER, "Accept Med >> {ffffff}%s ti-a platit $50,000 pentru o trusa medicala.", GetName(playerid));
+		}
+		case _H<drink>, _H<food>: {
+			new bool:isFood = (YHash(item, false) == _H<food>);
+			new req = isFood ? FoodRequest[playerid] : DrinkRequest[playerid];
+			new curVal = isFood ? PlayerInfo[playerid][pMancare] : PlayerInfo[playerid][pApa];
 
-		PlayerInfo[playerid][pMedKit] = true;
-		pUpdateInt(playerid, "MedKit", PlayerInfo[playerid][pMedKit]);
+			if (req != id || PlayerInfo[id][pMember] != 8) return SendMsg(playerid, COLOR_SERVER, isFood ? "Accept Food >> {ffffff}Jucatorul nu ti-a oferit mancare." : "Accept Drink >> {ffffff}Jucatorul nu ti-a oferit apa.");
+			if (GetDistanceBetweenPlayers(playerid, id) > 10.0) return SendMsg(playerid, COLOR_SERVER, isFood ? "Accept Food >> {ffffff}Nu esti langa acel jucator." : "Accept Drink >> {ffffff}Nu esti langa acel jucator.");
+			if (GetPlayerCash(playerid) < 50000) return SendMsg(playerid, COLOR_SERVER, isFood ? "Accept Food >> {ffffff}Nu ai $50,000" : "Accept Drink >> {ffffff}Nu ai $50,000");
+			if (curVal > 70) return SendMsg(playerid, COLOR_SERVER, isFood ? "Accept Food >> {ffffff}Ai peste 70 mancare." : "Accept Drink >> {ffffff}Ai peste 70 apa.");
 
-		PlayerInfo[id][pRaport] ++;
-		pUpdateInt(id, "Raport", PlayerInfo[id][pRaport]);
+			if (isFood) {
+				PlayerInfo[playerid][pMancare] = 100;
+				FoodRequest[playerid] = -1;
+			}
+			else {
+				PlayerInfo[playerid][pApa] = 100;
+				DrinkRequest[playerid] = -1;
+			}
 
-	} else if(strmatch(item, "drink")){
-		new
-			id2 = DrinkRequest[playerid]
-		;
+			UpdateFood(playerid);
+			PlayerInfo[id][pRaport]++;
+			pUpdateInt(id, "Raport", PlayerInfo[id][pRaport]);
+			GivePlayerCash(playerid, -50000);
+			GivePlayerCash(id, 50000);
 
-		if(id2 != id || PlayerInfo[id][pMember] != 8)
-			return SendMsg(playerid, COLOR_SERVER, "Accept Drink >> {ffffff}Jucatorul nu ti-a oferit apa.");
+			SendMsg(playerid, COLOR_SERVER, isFood ? "Accept Food >> {ffffff}Ai platit $50,000 pentru mancare de la %s." : "Accept Drink >> {ffffff}Ai platit $50,000 pentru apa de la %s.", GetName(id));
+			SendMsg(id, COLOR_SERVER, isFood ? "Accept Food >> {ffffff}%s ti-a platit $50,000 pentru mancare." : "Accept Drink >> {ffffff}%s ti-a platit $50,000 pentru apa.", GetName(playerid));
+		}
+		default: Info(playerid, "Campuri invalide.");
+	}
 
-		if(GetDistanceBetweenPlayers(playerid, id) > 10)
-			return SendMsg(playerid, COLOR_SERVER, "Accept Drink >> {ffffff}Nu esti langa acel jucator.");
-
-		if(GetPlayerCash(playerid) < 50000)
-			return SendMsg(playerid, COLOR_SERVER, "Accept Drink >> {ffffff}Nu ai $50,000");
-
-		if(PlayerInfo[playerid][pApa] > 70)
-			return SendMsg(playerid, COLOR_SERVER, "Accept Drink >> {ffffff}Ai peste 70 apa.");
-
-		GivePlayerCash(playerid, -50000);
-		GivePlayerCash(id, 50000);
-
-		SendMsg(playerid, COLOR_SERVER, "Accept Drink >> {ffffff}Ai platit $50,000 pentru apa de la %s.", GetName(id));
-		SendMsg(id, COLOR_SERVER, "Accept Drink >> {ffffff}%s ti-a platit $50,000 pentru apa.", GetName(playerid));
-
-		PlayerInfo[playerid][pApa] = 100;
-		UpdateFood(playerid);
-
-		PlayerInfo[id][pRaport] ++;
-		pUpdateInt(id, "Raport", PlayerInfo[id][pRaport]);
-
-	} else if(strmatch(item, "food")){
-		new
-			id2 = FoodRequest[playerid]
-		;
-
-		if(id2 != id || PlayerInfo[id][pMember] != 8)
-			return SendMsg(playerid, COLOR_SERVER, "Accept Food >> {ffffff}Jucatorul nu ti-a oferit mancare.");
-
-		if(GetDistanceBetweenPlayers(playerid, id) > 10)
-			return SendMsg(playerid, COLOR_SERVER, "Accept Food >> {ffffff}Nu esti langa acel jucator.");
-
-		if(GetPlayerCash(playerid) < 50000)
-			return SendMsg(playerid, COLOR_SERVER, "Accept Food >> {ffffff}Nu ai $50,000");
-
-		if(PlayerInfo[playerid][pMancare] > 70)
-			return SendMsg(playerid, COLOR_SERVER, "Accept Food >> {ffffff}Ai peste 70 mancare.");
-
-		GivePlayerCash(playerid, -50000);
-		GivePlayerCash(id, 50000);
-
-		SendMsg(playerid, COLOR_SERVER, "Accept Food >> {ffffff}Ai platit $50,000 pentru mancare de la %s.", GetName(id));
-		SendMsg(id, COLOR_SERVER, "Accept Food >> {ffffff}%s ti-a platit $50,000 pentru mancare.", GetName(playerid));
-
-		PlayerInfo[playerid][pMancare] = 100;
-		UpdateFood(playerid);
-
-		PlayerInfo[id][pRaport] ++;
-		pUpdateInt(id, "Raport", PlayerInfo[id][pRaport]);
-
-	} else { Info(playerid, "Campuri invalide."); return true; }	 	
 	return true;
 }
 CMD:givepp(playerid, params[]){
@@ -35059,17 +35325,22 @@ function GetPlayerVehicles(playerid){
 	return total;
 }
 stock randEx(min, max) return random(max - min) + min;
-CMD:fastevent(playerid, params[]){
-	if(PlayerInfo[playerid][pAdmin] < 5) return false;
-	if(strcmp(fastevent, "None", true)) return Info(playerid, "Este deja un fastevent activ."); 
-	new text[64], amount;
-	if(sscanf(params, "s[64]i", text, amount)) return Info(playerid, "/fastevent [text] [premiu]");
-	if(amount < 1 || amount > 1000000) return Info(playerid, "Suma minima este $1, iar cea maxima $1,000,000.");
-	format(fastevent, 64, "%s", text);
+
+CMD:fastevent(playerid, params[])
+{
+	if (PlayerInfo[playerid][pAdmin] < 5) return SendMsg(playerid, COLOR_SERVER, AdminOnly);
+	if (YHash(fastevent, false) != _H<None>) return Info(playerid, "Este deja un fastevent activ.");
+
+	extract params -> new string:text[64], amount; else return Info(playerid, "/fastevent [text] [premiu]");
+	if (!(1 <= amount <= 1_000_000)) return Info(playerid, "Suma minima este $1, iar cea maxima $1,000,000.");
+
+	strcopy(fastevent, text, 64);
 	fasteventpremiu = amount;
+
 	va_SendClientMessageToAll(COLOR_SERVER, "Event >> {ffffff}Primul care scrie {00a326}%s{ffffff} primeste $%s.", text, FormatNumber(amount));
 	return true;
 }
+
 CMD:fragments(playerid)
 {
 	if(HaveCheckpoint(playerid)) return true;
@@ -36208,44 +36479,17 @@ CMD:vipmenu(playerid)
 
 	return true;
 }
-CMD:engine(playerid)
-{
-	if(GetPlayerState(playerid) != PLAYER_STATE_DRIVER)
-		return Info(playerid, "Nu esti soferul unui vehicul.");
 
-	Engine(playerid);
-
-	return true;
-}
-CMD:lights(playerid)
-{
-	if(GetPlayerState(playerid) != PLAYER_STATE_DRIVER)
-		return Info(playerid, "Nu esti intr-un vehicul.");
-
-	Lights(playerid);
-	return true;
-}
 CMD:jobchat(playerid, params[])
 {
-	if(PlayerInfo[playerid][pJob] < 1)
-		return Info(playerid, "Nu ai un loc de munca.");
+	new Job = PlayerInfo[playerid][pJob];
 
-	if(PlayerInfo[playerid][pMuteTime] != 0)
-		return SendMsg(playerid, COLOR_SERVER, "Mute >> {ffffff}Mai ai mute pentru %d minute.", PlayerInfo[playerid][pMuteTime]);
+	if(!PlayerInfo[playerid][pJob]) return Info(playerid, "Nu ai un loc de munca.");
+	if(PlayerInfo[playerid][pMuteTime] != 0) return SendMsg(playerid, COLOR_SERVER, "Mute >> {ffffff}Mai ai mute pentru %d minute.", PlayerInfo[playerid][pMuteTime]);
 
-	new
-		message[128]
-	;
+	extract params -> new string:message[128]; else return Info(playerid, "/jobchat [mesaj]");
 
-	if(sscanf(params, "s[128]", message))
-		return Info(playerid, "/jobchat [mesaj]");
-
-	new
-		Job = PlayerInfo[playerid][pJob]
-	;
-
-	foreach(new x : WithJob[Job])
-	{
+	foreach(new x : WithJob[Job]) {
 		SendMsg(x, COLOR_RED, "Job Chat >> {ffffff}%s: %s", GetName(playerid), message);
 	}
 	return true;
@@ -36337,17 +36581,6 @@ CMD:rainbow(playerid)
 	return true;
 }
 
-CMD:panel(playerid)
-{
-	SendMsg(playerid, 0x3a34ebff, "Panel >> {ffffff}Panel-ul server-ului este og-life.ro/panel");
-	return true;
-}
-
-CMD:forum(playerid)
-{
-	SendMsg(playerid, 0x3a34ebff, "Forum >> {ffffff}Forum-ul server-ului este og-life.ro/forum");
-	return true;
-}
 
 CMD:hanno(playerid)
 {
@@ -36402,40 +36635,6 @@ function ShowLeaders(playerid, session)
 	return true;
 }
 
-CMD:leaders(playerid)
-{
-	mysql_tquery(SQL, "select * from users where rank = 7", "ShowLeaders", "id", playerid, PlayerInfo[playerid][pSession]);
-	return true;
-}
-
-CMD:inforuleta(playerid)
-{
-	if(!Scripter(playerid)) return false;
-	SendMsg(playerid, COLOR_SERVER, "Info Ruleta >> {ffffff}$%s castigati, $%s pierduti.", FormatMiliarde(MCastigatiRuleta, CastigatiRuleta), FormatMiliarde(MPierdutiRuleta, PierdutiRuleta));
-	return true;
-}
-
-CMD:infoslots(playerid)
-{
-	if(!Scripter(playerid)) return false;
-	SendMsg(playerid, COLOR_SERVER, "Info Sloturi >> {ffffff}$%s castigati, $%s pierduti.", FormatMiliarde(MCastigatiSlots, CastigatiSlots), FormatMiliarde(MPierdutiSlots, PierdutiSlots));
-	return true;
-}
-
-CMD:infolucky(playerid)
-{
-	if(!Scripter(playerid)) return false;
-	SendMsg(playerid, COLOR_SERVER, "Info Lucky >> {ffffff}$%s castigati, $%s pierduti.", FormatMiliarde(MCastigatiLucky, CastigatiLucky), FormatMiliarde(MPierdutiLucky, PierdutiLucky));
-	return true;
-}
-
-CMD:infoupgrader(playerid)
-{
-	if(!Scripter(playerid)) return false;
-	SendMsg(playerid, COLOR_SERVER, "Info Upgrader >> {ffffff}$%s castigati, $%s pierduti, %dPP castigate, %dPP pierdute.",
-		FormatMiliarde(MCastigatiUpgrader, CastigatiUpgrader), FormatMiliarde(MPierdutiUpgrader, PierdutiUpgrader), CastigateUpgrader, PierduteUpgrader);
-	return true;
-}
 
 new
 	Float: GiftPos[7][3] =
@@ -37656,26 +37855,6 @@ CMD:setdrugs(playerid, params[])
 	return true;
 }
 
-CMD:myhp(playerid)
-{
-	if(!Scripter(playerid))
-		return false;
-
-	SendMsg(playerid, COLOR_SERVER, "My HP >> {ffffff}Ai %0.2f HP.", GetPlayerHP(playerid));
-
-	return true;
-}
-
-CMD:gmx(playerid, params[])
-{
-	if(!Scripter(playerid))
-		return false;
-
-	SendRconCommand("gmx");
-
-	return true;
-}
-
 CMD:potions(playerid)
 {
 	gString[0] = (EOS);
@@ -37867,26 +38046,6 @@ CMD:updates(playerid)
 	return true;
 }
 
-CMD:nedeconectati(playerid)
-{
-	if(!Scripter(playerid))
-		return false;
-
-	if(LastNedeconectat < 1)
-		return SendMsg(playerid, COLOR_SERVER, "Nedeconectati >> {ffffff}Nu exista nedeconectati.");
-
-	gString[0] = (EOS);
-
-	for(new i = 0; i <= LastNedeconectat; i++)
-	{
-		format(gString, sizeof(gString), "%s\n%s - %d", gString, Nedeconectati[i][nName], Nedeconectati[i][nID]);
-	}
-
-	SPD(playerid, DIALOG_GOL, DIALOG_STYLE_LIST, "Nedeconectati", gString, "Iesi", "");
-
-	return true;
-}
-
 function ChooseDailyQuest()
 {
 	if(Iter_Count(PossibleQuests))
@@ -37915,108 +38074,62 @@ CMD:choosedailyquest(playerid)
 
 CMD:dailyquest(playerid)
 {
-	SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Quest-ul zilei este '%s'.", DailyQuestsName[TodayDailyQuest - 1]);
+	new quest = TodayDailyQuest;
+	if (!(1 <= quest <= sizeof(DailyQuestsName))) return true;
 
-	if(HaveCheckpoint(playerid))
-		return false;
+	SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Quest-ul zilei este '%s'.", DailyQuestsName[quest - 1]);
 
-	if(PlayerInfo[playerid][pDailyQuestToday] != false)
-		return SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Ai facut quest-ul zilnic azi.");
+	if (HaveCheckpoint(playerid)) return false;
+	if (PlayerInfo[playerid][pDailyQuestToday]) return SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Ai facut quest-ul zilnic azi.");
 
-	switch(TodayDailyQuest)
+	new Float:x, Float:y, Float:z, cp, msg[128] = "Urmeaza punctul rosu pentru a incepe cursa.";
+	switch (quest)
 	{
 		case 1:
 		{
-			if(PlayerInfo[playerid][pDrugs][0] < 10)
-				return SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Ai nevoie de 10g de weed.");
-
-			SetPlayerCheckpointEx(playerid, CpsDailyQuest1[0][0], CpsDailyQuest1[0][1], CpsDailyQuest1[0][2], 3);
-
-			CP[playerid] = 386;
-
-			SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Urmeaza cele 10 puncte rosii pentru duce weed-ul.");
+			if (PlayerInfo[playerid][pDrugs][0] < 10) return SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Ai nevoie de 10g de weed.");
+			x = CpsDailyQuest1[0][0], y = CpsDailyQuest1[0][1], z = CpsDailyQuest1[0][2], cp = 386;
+			msg = "Urmeaza cele 10 puncte rosii pentru duce weed-ul.";
 		}
 		case 2:
 		{
-			if(PlayerInfo[playerid][pFlyLic] < 1)
-				return SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Ai nevoie de licenta de aviatie.");
-
-			SetPlayerCheckpointEx(playerid, 1388.8352, 1466.5592, 10.8203, 3);
-
-			CP[playerid] = 396;
-
-			SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Urmeaza punctul rosu pentru a lua un elicopter si a ajuta un grup de hoti sa evadeze.");
+			if (PlayerInfo[playerid][pFlyLic] < 1) return SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Ai nevoie de licenta de aviatie.");
+			x = 1388.8352, y = 1466.5592, z = 10.8203, cp = 396;
+			msg = "Urmeaza punctul rosu pentru a lua un elicopter si a ajuta un grup de hoti sa evadeze.";
 		}
 		case 3:
 		{
-			if(PlayerInfo[playerid][pVehLic] < 1)
-				return SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Ai nevoie de licenta de condus.");
-
-			SetPlayerCheckpointEx(playerid, 1380.5426, -925.7275, 33.8824, 3);
-
-			CP[playerid] = 399;
-
-			SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Urmeaza punctul rosu pentru a incepe cursa.");
+			if (PlayerInfo[playerid][pVehLic] < 1) return SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Ai nevoie de licenta de condus.");
+			x = 1380.5426, y = -925.7275, z = 33.8824, cp = 399;
 		}
 		case 4:
 		{
-			if(PlayerInfo[playerid][pVehLic] < 1)
-				return SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Ai nevoie de licenta de condus.");
-
-			SetPlayerCheckpointEx(playerid, 2892.0005, -783.5004, 10.5397, 3);
-
-			CP[playerid] = 415;
-
-			SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Urmeaza punctul rosu pentru a incepe cursa.");
+			if (PlayerInfo[playerid][pVehLic] < 1) return SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Ai nevoie de licenta de condus.");
+			x = 2892.0005, y = -783.5004, z = 10.5397, cp = 415;
 		}
 		case 5:
 		{
-			if(PlayerInfo[playerid][pVehLic] < 1)
-				return SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Ai nevoie de licenta de condus.");
-
-			SetPlayerCheckpointEx(playerid, -852.7993, 1856.9600, 59.8428, 3);
-
-			CP[playerid] = 434;
-
-			SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Urmeaza punctul rosu pentru a incepe cursa.");
+			if (PlayerInfo[playerid][pVehLic] < 1) return SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Ai nevoie de licenta de condus.");
+			x = -852.7993, y = 1856.9600, z = 59.8428, cp = 434;
 		}
 		case 6:
 		{
-			if(PlayerInfo[playerid][pVehLic] < 1)
-				return SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Ai nevoie de licenta de condus.");
-
-			SetPlayerCheckpointEx(playerid, -1910.6317, -748.4869, 44.3512, 3);
-
-			CP[playerid] = 505;
-
-			SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Urmeaza punctul rosu pentru a incepe cursa.");
+			if (PlayerInfo[playerid][pVehLic] < 1) return SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Ai nevoie de licenta de condus.");
+			x = -1910.6317, y = -748.4869, z = 44.3512, cp = 505;
 		}
 		case 7:
 		{
-			if(PlayerInfo[playerid][pBoatLic] < 1)
-				return SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Ai nevoie de licenta de navigat.");
-
-			SetPlayerCheckpointEx(playerid, -2329.8765, 2291.7737, 3.5000, 3);
-
-			CP[playerid] = 470;
-
-			SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Urmeaza punctul rosu pentru a incepe cursa.");
+			if (PlayerInfo[playerid][pBoatLic] < 1) return SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}Ai nevoie de licenta de navigat.");
+			x = -2329.8765, y = 2291.7737, z = 3.5000, cp = 470;
 		}
 	}
- 
+
+	SetPlayerCheckpointEx(playerid, x, y, z, 3);
+	CP[playerid] = cp;
+	SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}%s", msg);
 	return true;
 }
 
-CMD:debugquests(playerid)
-{
-	if(!Scripter(playerid))
-		return false;
-
-	SendMsg(playerid, COLOR_SERVER, "Daily Quests >> {ffffff}%d, %d, %d, %d, %d, %d, %d", DailyQuests[0], DailyQuests[1], DailyQuests[2], DailyQuests[3], DailyQuests[4], DailyQuests[5], 
-		DailyQuests[6]);
-
-	return true;
-}
 
 CMD:resetdailyquest(playerid)
 {

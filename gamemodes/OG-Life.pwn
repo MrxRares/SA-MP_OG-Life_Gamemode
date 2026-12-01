@@ -17329,71 +17329,40 @@ function Engine(playerid)
 	SendMsg(playerid, COLOR_SERVER, "Engine >> {ffffff}Ai %s motorul unui %s.", (nEngine) ? ("pornit") : ("oprit"), GetVehicleName(Model));
 	return true;
 }
+
 function Lights(playerid)
 {
-	if(IsPlayerInAnyVehicle(playerid))
-	{
-		new
-			vehicleid = GetPlayerVehicleID(playerid),
-			engine,
-			lights,
-			alarm,
-			doors,
-			bonnet,
-			boot,
-			objective
-		;
-		GetVehicleParamsEx(vehicleid, engine, lights, alarm, doors, bonnet, boot, objective);
-		SetVehicleParamsEx(vehicleid, engine, !lights, alarm, doors, bonnet, boot, objective);
-	}
-	return true;
+	new vehicleid = GetPlayerVehicleID(playerid), engine, lights, alarm, doors, bonnet, boot, objective;
+
+	if (!vehicleid) return false;
+	if (!GetVehicleParamsEx(vehicleid, engine, lights, alarm, doors, bonnet, boot, objective)) return false;
+
+	return SetVehicleParamsEx(vehicleid, engine, lights == 1 ? 0 : 1, alarm, doors, bonnet, boot, objective);
 }
+
 function Lock(playerid)
 {
-	new
-		engine,
-		lights,
-		alarm,
-		doors,
-		bonnet,
-		boot,
-		objective,
-		carid,
-		vehid = GetClosestVehicle(playerid),
-		vehid2 = 0
-	;
-
-	if(vehid == -1 || GetDistancePlayerVeh(playerid, vehid) > 5)
+	new vehid = GetClosestVehicle(playerid);
+	if (vehid <= 0 || vehid == INVALID_VEHICLE_ID || GetDistancePlayerVeh(playerid, vehid) > 5.0)
 		return true;
 
-	for(new v; v < MAX_PERSONAL_VEHICLES; v++)
-	{
-		if(vehid == PlayerInfo[playerid][pVehID][v])
-		{
-			vehid2 = PlayerInfo[playerid][pVehID][v];
-			break;
-		}
-	}
+	new bool:ok = RentVeh[playerid] == vehid || JobVeh[playerid] == vehid || QuestVeh[playerid] == vehid || pfVehicle[playerid] == vehid || pcVehicle[playerid] == vehid;
+	for (new v; !ok && v < MAX_PERSONAL_VEHICLES; v++)
+		if (PlayerInfo[playerid][pVehID][v] == vehid) ok = true;
 
-	if(vehid2 == vehid || RentVeh[playerid] == vehid || JobVeh[playerid] == vehid || QuestVeh[playerid] == vehid || pfVehicle[playerid] == vehid || pcVehicle[playerid] == vehid)
-	{
-		carid = vehid;
-	}
-
-	if(carid == 0)
+	if (!ok)
 		return true;
 
-	VehicleLocked[carid] = !VehicleLocked[carid];
+	new st = (VehicleLocked[vehid] = !VehicleLocked[vehid]);
+	va_GameTextForPlayer(playerid, "~g~%s~n~%s", 5000, 4, GetVehicleName(GetVehicleModel(vehid)), st ? "~r~Inchis" : "~g~Deschis");
 
-	va_GameTextForPlayer(playerid, "~g~%s~n~%s", 5000, 4, GetVehicleName(GetVehicleModel(carid)), (VehicleLocked[carid]) ? ("~r~Inchis") : ("~g~Deschis"));
+	new e, l, a, d, bo, boot, o;
+	GetVehicleParamsEx(vehid, e, l, a, d, bo, boot, o);
+	SetVehicleParamsEx(vehid, e, l, a, st, bo, boot, o);
 
-	GetVehicleParamsEx(carid, engine, lights, alarm, doors, bonnet, boot ,objective);
-	SetVehicleParamsEx(carid, engine, lights, alarm, VehicleLocked[carid], bonnet, boot, objective);
+	if (st)
+		SetVehicleParamsForPlayer(vehid, playerid, 0, 0);
 
-	if(VehicleLocked[carid])
-	{
-		SetVehicleParamsForPlayer(carid, playerid, 0, 0);
-	}
 	return true;
 }
 function FinishTutorial(playerid)
@@ -31298,35 +31267,13 @@ CMD:specoff(playerid){
 }
 CMD:fly(playerid)
 {
-	if(PlayerInfo[playerid][pAdmin] < 1)
-		return SendMsg(playerid, COLOR_SERVER, AdminOnly);
+	if(PlayerInfo[playerid][pAdmin] < 1) 
+	    return SendMsg(playerid, COLOR_SERVER, AdminOnly);
 
-	if(IsPlayerInAnyVehicle(playerid))
-	{
-		new
-			vehicleid = GetPlayerVehicleID(playerid),
-			Float: VelX,
-			Float: VelY,
-			Float: VelZ
-		;
-		GetVehicleVelocity(vehicleid, VelX, VelY, VelZ);
-		SetVehicleVelocity(vehicleid, VelX, VelY, VelZ + 0.5);
-		return true;
+    switch(StartFly(playerid)) {
+		case false: StopFly(playerid), SetPlayerHP(playerid, 100), SetPlayerArmour(playerid, 0);
+		case true: SetPlayerHP(playerid, 100000), SetPlayerArmour(playerid, 100000);
 	}
-
-	if(StartFly(playerid) == true)
-	{
-		SetPlayerHP(playerid, 100000);
-		SetPlayerArmour(playerid, 100000);
-	}
-
-	else
-	{
-		StopFly(playerid);
-		SetPlayerHP(playerid, 100);
-		SetPlayerArmour(playerid, 0);
-	}
-
 	return true;
 }
 
